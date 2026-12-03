@@ -232,3 +232,36 @@ def test_conflict_details_include_reason(store) -> None:
     product = get_product_details(store, product_id=142)["product"]
     assert "88 teclas" in product["conflict_reason"]
     assert "specs" in product["authoritative_fields"]
+
+
+# --- No exact match: say what is missing, then offer what the store has (suggested by Fernando, 2026-12-03) ---
+
+
+def test_no_black_guitar_offers_other_guitars(store) -> None:
+    result = search_products(store, query="guitarra preta")
+    assert result["results"] == []
+    assert result["no_exact_match"] is True
+    assert result["relaxed_filters"] == ["words: preta"]
+    alternatives = result["alternatives"]
+    assert 1 <= len(alternatives) <= 3
+    assert all(a["category"] == "Guitarras" and a["available_for_purchase"] for a in alternatives)
+    assert "não temos" in result["message"]
+
+
+def test_price_cap_too_low_offers_closest_above(store) -> None:
+    # The cheapest available electric guitar costs more than R$ 1,000.
+    result = search_products(store, category="guitarra", max_price=1000)
+    assert result["results"] == []
+    assert "price range" in result["relaxed_filters"]
+    cheapest = min(
+        float(r["price_brl"])
+        for _, r in store.products[store.products["category_id"] == 1].iterrows()
+        if is_available_for_purchase(r)
+    )
+    assert result["alternatives"][0]["price_today_brl"] == cheapest
+
+
+def test_no_alternatives_without_a_category(store) -> None:
+    result = search_products(store, query="stradivarius")
+    assert result["results"] == []
+    assert "alternatives" not in result

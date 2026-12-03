@@ -204,6 +204,7 @@ def search_products(
         products = products.assign(
             effective_price=products.apply(lambda row: effective_price(store, row), axis=1)
         )
+    scope = products  # Category filter only: the pool for alternatives when nothing matches exactly.
     # Price bounds apply to what the customer pays today (promotional price when active).
     if min_price is not None:
         products = products[products["effective_price"] >= float(min_price)]
@@ -231,7 +232,50 @@ def search_products(
         ]
     if not shown:
         result["message"] = "No product matches these filters."
+        if category_id is not None:
+            alternatives, relaxed = _closest_alternatives(store, scope, query_tokens, min_price, max_price)
+            if alternatives:
+                result["no_exact_match"] = True
+                result["relaxed_filters"] = relaxed
+                result["alternatives"] = [_summary(store, row) for row in alternatives]
+                result["message"] = (
+                    "Nothing matches every filter. First say clearly what is missing (e.g. 'não temos "
+                    "guitarras pretas'), then offer these available alternatives from the same category "
+                    "with their real colors and prices."
+                )
     return result
+
+
+def _closest_alternatives(
+    store: StoreData,
+    scope: pd.DataFrame,
+    query_tokens: list[str],
+    min_price: float | None,
+    max_price: float | None,
+) -> tuple[list[pd.Series], list[str]]:
+    """Available products in the same category, relaxing the descriptive words first and the price last."""
+    pool = [row for _, row in scope.iterrows() if is_available_for_purchase(row)]
+    if not pool:
+        return [], []
+    relaxed = []
+    if query_tokens:
+        relaxed.append("words: " + " ".join(query_tokens))
+
+    def in_price(row: pd.Series) -> bool:
+        price = float(row["effective_price"])
+        return (min_price is None or price >= float(min_price)) and (
+            max_price is None or price <= float(max_price)
+        )
+
+    within = [row for row in pool if in_price(row)]
+    if within:
+        within.sort(key=lambda r: (float(r["effective_price"]), int(r["product_id"])))
+        return within[:SIMILAR_COUNT], relaxed
+    if max_price is not None or min_price is not None:
+        relaxed.append("price range")
+    target = float(max_price) if max_price is not None else float(min_price or 0)
+    pool.sort(key=lambda r: (abs(float(r["effective_price"]) - target), int(r["product_id"])))
+    return pool[:SIMILAR_COUNT], relaxed
 
 
 def _find_by_name(store: StoreData, product_name: str) -> tuple[list[pd.Series], bool]:

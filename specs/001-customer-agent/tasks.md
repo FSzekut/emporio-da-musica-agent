@@ -53,6 +53,9 @@ a clean, testable increment and a meaningful Git commit.
   (ukulele 128 no longer appears as a "violão") and prefix name matching ("Fender Strato"). New in both: accessory
   queries ("amplificador", "palhetas") return `out_of_scope_accessory` while "pré-amplificador" stays an instrument
   feature, and Portuguese colors match English specs ("preto" -> "Black").
+- **No exact match (Fernando's suggestion):** when nothing matches every filter, `search_products` returns up to three
+  available alternatives from the same category, relaxing descriptive words first and the price range last, with
+  `relaxed_filters` so the agent says what is missing before offering them ("não temos guitarras pretas, mas temos…").
 
 ## Task 4 — Order verification, payment/hours rules, and complaint tools
 - [ ] Add `tzdata` to `requirements.txt` (Windows timezone support for `America/Campo_Grande`).
