@@ -58,19 +58,31 @@ a clean, testable increment and a meaningful Git commit.
   `relaxed_filters` so the agent says what is missing before offering them ("não temos guitarras pretas, mas temos…").
 
 ## Task 4 — Order verification, payment/hours rules, and complaint tools
-- [ ] Add `tzdata` to `requirements.txt` (Windows timezone support for `America/Campo_Grande`).
-- [ ] Implement `src/emporio/tools/orders.py`:
+- [x] Add `tzdata` to `requirements.txt` (Windows timezone support for `America/Campo_Grande`).
+- [x] Implement `src/emporio/tools/orders.py`:
   - `get_order_status` with strict FR6 verification (case-insensitive email, digits-only phone, uniform failure message,
     duplicate-email disambiguation by `order_id`) and return/warranty eligibility calculation against `STORE_TODAY`
     (A1, A8).
-- [ ] Implement `src/emporio/tools/policies.py`:
+- [x] Implement `src/emporio/tools/policies.py`:
   - `calculate_purchase_conditions` (PIX 5% non-cumulativeness, tiered installments 3.1, split payment > R$ 2,000,
     Campo Grande metro shipping).
   - `get_opening_hours_status` (Mon–Fri 09:00–18:00, Sat 09:00–13:00, closed Sun, next opening window).
-- [ ] Implement `src/emporio/tools/complaints.py`:
+- [x] Implement `src/emporio/tools/complaints.py`:
   - `register_complaint` writing structured JSONL entries to `outputs/complaints.jsonl` (A5).
-- [ ] Add `tests/test_order_tools.py` and `tests/test_policy_tools.py`.
+- [x] Add `tests/test_order_tools.py` and `tests/test_policy_tools.py`.
 - **Done when:** `pytest tests/test_order_tools.py tests/test_policy_tools.py` passes.
+- **Decisions (2026-12-03), for review:**
+  - Verification accepts the e-mail (case-insensitive) or the phone with or without +55 and with or without the area
+    code; partial numbers (fewer than 8 digits) are refused. A wrong contact and an unknown order get the same answer,
+    so the agent can't be used to discover which order numbers exist.
+  - Windows: regret 7 days from receipt (4.1), defect exchange 30 days from purchase (4.2), legal warranty 90 days from
+    receipt (8.1). Receipt = `estimated_delivery` for delivered orders (A8); not started for undelivered orders; not
+    applicable to cancelled ones.
+  - Installments follow 3.1: up to 3x with no minimum installment for purchases from R$ 50 (reading "exceto abaixo de
+    R$ 50,00" as the purchase total), 4x-6x from R$ 80 per installment, 7x-12x from R$ 100. The R$ 100 minimum in the
+    summary table is the conflicting source (A2).
+  - "Acima de R$ 500" (free metro shipping) and "acima de R$ 2.000" (split payment) are strict: exactly R$ 500 pays
+    the fee. Holidays are not modeled: the data has no calendar, and the hours tool says so.
 
 ## Task 5 — Tool registry, cached system prompt, and Claude agent core
 - [ ] Add `anthropic` and `python-dotenv` to `requirements.txt`.
