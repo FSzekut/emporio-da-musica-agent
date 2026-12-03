@@ -9,13 +9,13 @@ from __future__ import annotations
 
 import json
 import re
-import unicodedata
 from datetime import date
 from typing import Any
 
 import pandas as pd
 
 from emporio.data.store import AuditReport, DataValidationError, DataWarning, StoreData
+from emporio.text import fold as _fold
 
 REQUIRED_COLUMNS: dict[str, list[str]] = {
     "categories": ["category_id", "name", "description"],
@@ -52,12 +52,6 @@ MODEL_BRAND_HINTS = {"precision": "Fender", "jazz bass": "Fender", "stingray": "
 COUNT_PATTERN = re.compile(r"(\d+)\s*(cordas|teclas)")
 COUNT_SPEC_KEYS = {"cordas": "strings", "teclas": "keys"}
 TOTAL_TOLERANCE_BRL = 0.01
-
-
-def _fold(text: str) -> str:
-    """Lowercase and strip accents, for tolerant text matching."""
-    normalized = unicodedata.normalize("NFKD", text)
-    return "".join(ch for ch in normalized if not unicodedata.combining(ch)).lower()
 
 
 def _is_int(value: str) -> bool:

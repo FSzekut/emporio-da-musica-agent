@@ -29,17 +29,21 @@ a clean, testable increment and a meaningful Git commit.
     material in acoustic guitars ("nylon", "steel"). The count check compares numeric values only.
 
 ## Task 3 — Catalog and promotion tools
-- [ ] Implement `src/emporio/tools/catalog.py`:
+- [x] Implement `src/emporio/tools/catalog.py`:
   - `list_categories`
   - `search_products` (accent-insensitive search, price bounds, availability rule, empty-category signal, active promo
     enrichment)
   - `get_product_details` (ID or name lookup, conflict warning flag, active/inactive promo info, similar available
     alternatives for unavailable items)
   - `list_active_promotions` (including expired campaign lookup transparency)
-- [ ] Add `tests/test_catalog_tools.py` covering Takamine GD20, acoustic guitars <= R$ 1,000, out-of-stock (96),
+- [x] Add `tests/test_catalog_tools.py` covering Takamine GD20, acoustic guitars <= R$ 1,000, out-of-stock (96),
   discontinued with stock (136), coming soon (130), empty categories (6/7/8), active vs. Black Friday promos, and
   record conflict flags (135–144).
 - **Done when:** `pytest tests/test_catalog_tools.py` passes.
+- **Notes (2026-12-03):** customer words map to categories through an explicit alias table (`violão` does not match
+  `Violões` as a substring, and `saxofone` must land in the empty woodwinds category). Category words inside a query
+  become the category filter. Descriptions of conflicting records (A6) are excluded from search text, so "ibanez" does
+  not return the Yamaha-named product 137. A shared `emporio/text.py` holds accent folding for validator and tools.
 
 ## Task 4 — Order verification, payment/hours rules, and complaint tools
 - [ ] Add `tzdata` to `requirements.txt` (Windows timezone support for `America/Campo_Grande`).
