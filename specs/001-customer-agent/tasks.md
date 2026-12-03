@@ -27,6 +27,8 @@ a clean, testable increment and a meaningful Git commit.
     ("Precision" is a Fender model under an Ibanez name). **138, 141 and 143 are consistent** and are not flagged.
   - In `specs`, the key `strings` means two things: a count in basses and electric guitars ("4", "6") and the string
     material in acoustic guitars ("nylon", "steel"). The count check compares numeric values only.
+  - Hardening from Fernando's review: `_is_number` enforces `math.isfinite()` (rejecting `NaN`/`inf`), FK/enum
+    checks strip whitespace consistently, and `StoreData.conflict_reasons` preserves per-product conflict explanations.
 
 ## Task 3 — Catalog and promotion tools
 - [x] Implement `src/emporio/tools/catalog.py`:

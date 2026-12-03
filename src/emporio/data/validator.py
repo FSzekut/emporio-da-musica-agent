@@ -8,6 +8,7 @@ really contain and that the agent must handle instead of crash on.
 from __future__ import annotations
 
 import json
+import math
 import re
 from datetime import date
 from typing import Any
@@ -60,10 +61,10 @@ def _is_int(value: str) -> bool:
 
 def _is_number(value: str) -> bool:
     try:
-        float(value)
+        parsed = float(value)
     except ValueError:
         return False
-    return True
+    return math.isfinite(parsed)
 
 
 def _is_iso_date(value: str) -> bool:
@@ -134,8 +135,8 @@ def find_hard_problems(tables: dict[str, pd.DataFrame], policy_text: str) -> lis
             problems.append(f"products.specs: product {product_id} does not hold a JSON object")
 
     def check_foreign_key(table: str, column: str, parent: str, parent_key: str) -> None:
-        known = set(tables[parent][parent_key])
-        orphans = sorted(set(tables[table][column]) - known)
+        known = set(tables[parent][parent_key].str.strip())
+        orphans = sorted(set(tables[table][column].str.strip()) - known)
         if orphans:
             problems.append(f"{table}.{column} -> {parent}: unknown id(s) {orphans}")
 
@@ -146,7 +147,7 @@ def find_hard_problems(tables: dict[str, pd.DataFrame], policy_text: str) -> lis
     check_foreign_key("order_items", "product_id", "products", "product_id")
 
     def check_enum(table: str, column: str, allowed: set[str]) -> None:
-        unexpected = sorted(set(tables[table][column]) - allowed)
+        unexpected = sorted(set(tables[table][column].str.strip()) - allowed)
         if unexpected:
             problems.append(f"{table}.{column}: unexpected value(s) {unexpected}")
 
@@ -174,10 +175,12 @@ def _typed(tables: dict[str, pd.DataFrame]) -> dict[str, pd.DataFrame]:
     }
     for table, columns in int_columns.items():
         for column in columns:
-            typed[table][column] = typed[table][column].astype(int)
+            typed[table][column] = typed[table][column].str.strip().astype(int)
     for table, columns in float_columns.items():
         for column in columns:
-            typed[table][column] = typed[table][column].astype(float)
+            typed[table][column] = typed[table][column].str.strip().astype(float)
+    typed["products"]["status"] = typed["products"]["status"].str.strip()
+    typed["orders"]["status"] = typed["orders"]["status"].str.strip()
     return typed
 
 
@@ -305,5 +308,6 @@ def build_store(tables: dict[str, pd.DataFrame], policy_text: str) -> StoreData:
         policy_text=policy_text,
         specs=specs,
         conflict_product_ids=frozenset(conflicts),
+        conflict_reasons=conflicts,
         audit=audit,
     )

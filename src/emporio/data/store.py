@@ -68,3 +68,4 @@ class StoreData:
     specs: dict[int, dict[str, Any]]
     conflict_product_ids: frozenset[int]
     audit: AuditReport
+    conflict_reasons: dict[int, str] = field(default_factory=dict)

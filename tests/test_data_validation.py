@@ -58,6 +58,8 @@ def test_valid_synthetic_data_has_no_problems() -> None:
     ("table", "column", "value", "expected"),
     [
         ("products", "price_brl", "0", "products.price_brl"),
+        ("products", "price_brl", "NaN", "products.price_brl"),
+        ("products", "price_brl", "inf", "products.price_brl"),
         ("products", "stock_quantity", "-1", "products.stock_quantity"),
         ("products", "stock_quantity", "2.5", "products.stock_quantity"),
         ("products", "status", "sold_out", "products.status"),
@@ -149,6 +151,9 @@ def test_challenge_data_soft_warnings(store, code, ids) -> None:
 def test_record_conflicts_spare_consistent_products(store) -> None:
     # 138 (Music Man StingRay), 141 (Yamaha Stage Custom) and 143 (Nord Stage) agree with their names.
     assert not {138, 141, 143} & store.conflict_product_ids
+    assert set(store.conflict_reasons) == store.conflict_product_ids
+    assert "5 cordas" in store.conflict_reasons[137]
+    assert "88 teclas" in store.conflict_reasons[142]
     assert store.audit.codes() == {
         "NON_ACTIVE_WITH_STOCK", "COMING_SOON_IN_ORDERS", "EMPTY_CATEGORY",
         "DUPLICATE_CUSTOMER_EMAIL", "ORDER_TOTAL_MISMATCH", "PRODUCT_RECORD_CONFLICT",
