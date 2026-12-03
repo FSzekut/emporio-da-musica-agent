@@ -6,6 +6,7 @@ loop: bad input comes back as a dict with a `status` the model can act on.
 
 from __future__ import annotations
 
+import re
 from typing import Any
 
 import pandas as pd
@@ -25,6 +26,18 @@ CATEGORY_ALIASES: dict[str, int] = {
     "metais": 7, "trompete": 7, "trombone": 7, "tuba": 7, "trompa": 7,
     "violino": 8, "viola": 8, "violoncelo": 8, "cello": 8, "orquestrais": 8,
     "ukulele": 9, "ukuleles": 9,
+}
+# Accessories the store does not sell (manual 1 and 7.1). A query about them gets a redirect, not instrument results.
+ACCESSORY_TERMS = {
+    "amplificador", "amplificadores", "amp", "amps", "pedal", "pedais", "palheta", "palhetas", "cabo", "cabos",
+    "case", "cases", "capa", "capas", "bag", "encordoamento", "encordoamentos", "correia", "correias",
+}
+PREAMP_PATTERN = re.compile(r"pre[\s-]?amplificador")
+# Colors live in English in `specs` ("Black") and in Portuguese in names ("Preto"); match either.
+TOKEN_SYNONYMS: dict[str, tuple[str, ...]] = {
+    "preto": ("black",), "preta": ("black", "preto"), "branco": ("white",), "branca": ("white", "branco"),
+    "vermelho": ("red",), "vermelha": ("red", "vermelho"), "azul": ("blue",), "verde": ("green",),
+    "amarelo": ("yellow",), "amarela": ("yellow", "amarelo"), "aco": ("steel",),
 }
 MAX_LIMIT = 20
 SIMILAR_COUNT = 3
@@ -82,19 +95,31 @@ def active_promotion(store: StoreData, product_id: int, price: float) -> dict[st
 
 def _summary(store: StoreData, row: pd.Series) -> dict[str, Any]:
     product_id = int(row["product_id"])
+    promo = active_promotion(store, product_id, float(row["price_brl"]))
     summary = {
         "product_id": product_id,
         "name": str(row["name"]),
         "category": _category_name(store, int(row["category_id"])),
         "price_brl": _money(row["price_brl"]),
+        "price_today_brl": promo["promotional_price_brl"] if promo else _money(row["price_brl"]),
         "stock_quantity": int(row["stock_quantity"]),
         "status": str(row["status"]),
         "available_for_purchase": is_available_for_purchase(row),
-        "active_promotion": active_promotion(store, product_id, float(row["price_brl"])),
+        "active_promotion": promo,
     }
     if product_id in store.conflict_product_ids:
         summary["record_conflict"] = True
     return summary
+
+
+def effective_price(store: StoreData, row: pd.Series) -> float:
+    """What the customer pays today: the promotional price when a promotion is active, else the list price."""
+    promo = active_promotion(store, int(row["product_id"]), float(row["price_brl"]))
+    return promo["promotional_price_brl"] if promo else _money(row["price_brl"])
+
+
+def _token_matches(token: str, haystack: str) -> bool:
+    return token in haystack or any(alt in haystack for alt in TOKEN_SYNONYMS.get(token, ()))
 
 
 def _haystack(store: StoreData, row: pd.Series) -> str:
@@ -144,7 +169,18 @@ def search_products(
             "known_categories": store.categories["name"].tolist(),
         }
 
+    folded_query = fold(query or "")
     query_tokens = tokens(query or "")
+    accessory_words = sorted(set(query_tokens) & ACCESSORY_TERMS)
+    if accessory_words and not PREAMP_PATTERN.search(folded_query):
+        return {
+            "status": "out_of_scope_accessory",
+            "message": (
+                "The store sells musical instruments only, no accessories (strings, picks, cables, pedals, "
+                "amplifiers, cases). Redirect politely (manual 7.1); don't invent partner stores."
+            ),
+            "accessory_terms": accessory_words,
+        }
     # Category words inside the query ("violão nylon") become the category filter; the rest is searched as text.
     alias_ids = {CATEGORY_ALIASES[t] for t in query_tokens if t in CATEGORY_ALIASES}
     if category_id is None and len(alias_ids) == 1:
@@ -164,16 +200,23 @@ def search_products(
             })
             return result
 
+    if not products.empty:
+        products = products.assign(
+            effective_price=products.apply(lambda row: effective_price(store, row), axis=1)
+        )
+    # Price bounds apply to what the customer pays today (promotional price when active).
     if min_price is not None:
-        products = products[products["price_brl"] >= float(min_price)]
+        products = products[products["effective_price"] >= float(min_price)]
     if max_price is not None:
-        products = products[products["price_brl"] <= float(max_price)]
+        products = products[products["effective_price"] <= float(max_price)]
     if query_tokens and not products.empty:
         products = products[
-            products.apply(lambda row: all(t in _haystack(store, row) for t in query_tokens), axis=1)
+            products.apply(
+                lambda row: all(_token_matches(t, _haystack(store, row)) for t in query_tokens), axis=1
+            )
         ]
 
-    matches = [row for _, row in products.sort_values("price_brl").iterrows()]
+    matches = [row for _, row in products.sort_values(["effective_price", "product_id"]).iterrows()]
     available = [row for row in matches if is_available_for_purchase(row)]
     shown = available if only_available else matches
     limit = max(1, min(int(limit), MAX_LIMIT))
@@ -196,6 +239,13 @@ def _find_by_name(store: StoreData, product_name: str) -> tuple[list[pd.Series],
     wanted = tokens(product_name)
     if not wanted:
         return [], False
+    # "takamine gd 20" should find "Takamine GD20": compare with spaces and punctuation removed.
+    compact = "".join(wanted)
+    compact_hits = [
+        row for _, row in store.products.iterrows() if compact in "".join(tokens(row["name"]))
+    ]
+    if len(compact_hits) == 1:
+        return compact_hits, True
     scored = []
     for _, row in store.products.iterrows():
         name_tokens = set(tokens(row["name"]))
@@ -207,7 +257,9 @@ def _find_by_name(store: StoreData, product_name: str) -> tuple[list[pd.Series],
     scored.sort(key=lambda item: (-item[0], -item[1], float(item[2]["price_brl"])))
     best_score = scored[0][0]
     top = [row for score, _, row in scored if score == best_score]
-    return [row for _, _, row in scored[:5]], best_score == 1.0 and len(top) == 1
+    # Candidates stay close to the best match, so a stray number doesn't pull in unrelated products.
+    close = [row for score, _, row in scored if score >= max(best_score * 0.75, 0.5)]
+    return close[:5], best_score == 1.0 and len(top) == 1
 
 
 def _similar_available(store: StoreData, row: pd.Series) -> list[dict[str, Any]]:
@@ -265,6 +317,8 @@ def get_product_details(
             "The description contradicts the product name or specs. Trust the name and specs, "
             "and don't state brand or string/key count from the description."
         )
+        details["conflict_reason"] = store.conflict_reasons.get(pid, "")
+        details["authoritative_fields"] = ["name", "specs", "price_brl", "stock_quantity", "status"]
     inactive = store.promotions[
         (store.promotions["product_id"] == pid) & (store.promotions["is_active"] == 0)
     ]

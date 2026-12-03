@@ -174,3 +174,61 @@ def test_resolve_category_variants(store) -> None:
     assert resolve_category(store, "contrabaixo") == 2
     assert resolve_category(store, "Teclados e Pianos") == 4
     assert resolve_category(store, "pedal") is None
+
+
+# --- Behaviors settled by comparing with the parallel Gemini implementation (2026-12-03) ---
+
+
+def test_price_cap_uses_promotional_price(store) -> None:
+    # Ohana CK-20 (121) lists at R$ 549 but costs R$ 439.20 with its 20% promotion.
+    result = search_products(store, category="ukulele", max_price=450, limit=20)
+    by_id = {p["product_id"]: p for p in result["results"]}
+    assert 121 in by_id
+    assert by_id[121]["price_brl"] == 549.0
+    assert by_id[121]["price_today_brl"] == 439.2
+
+
+def test_category_filter_excludes_other_categories(store) -> None:
+    # Ukulele 128's description mentions "violão"; it must not show up as an acoustic guitar.
+    result = search_products(store, query="violões", max_price=600, limit=20)
+    assert 128 not in {p["product_id"] for p in result["results"]}
+    assert all(p["category"] == "Violões" for p in result["results"])
+
+
+@pytest.mark.parametrize(
+    ("name", "expected_id"),
+    [("takamine gd 20", 95), ("Takamine GD-20", 95), ("Fender Strato", 145)],
+)
+def test_loose_product_names(store, name, expected_id) -> None:
+    result = get_product_details(store, product_name=name)
+    assert result["status"] == "ok"
+    assert result["product"]["product_id"] == expected_id
+
+
+@pytest.mark.parametrize("query", ["amplificador", "pedal de distorção", "palhetas", "case para violão"])
+def test_accessory_queries_are_redirected(store, query) -> None:
+    result = search_products(store, query=query)
+    assert result["status"] == "out_of_scope_accessory"
+    assert "instruments only" in result["message"]
+
+
+def test_preamp_is_an_instrument_feature_not_an_accessory(store) -> None:
+    result = search_products(store, query="violão com pré-amplificador", only_available=False)
+    assert result["status"] == "ok"
+    assert {99, 105} <= {p["product_id"] for p in result["results"]}
+
+
+def test_portuguese_colors_match_english_specs(store) -> None:
+    # Basses 137 and 138 are "Black" in specs; acoustic guitars 89 and 104 say "Preto" in the name.
+    basses = search_products(store, query="baixo preto", only_available=False)
+    assert {137, 138} <= {p["product_id"] for p in basses["results"]}
+    guitars = search_products(store, query="violão preta", only_available=False)
+    assert {89, 104} <= {p["product_id"] for p in guitars["results"]}
+    # No electric guitar is black, and the search says so instead of inventing one.
+    assert search_products(store, query="guitarra preta", only_available=False)["results"] == []
+
+
+def test_conflict_details_include_reason(store) -> None:
+    product = get_product_details(store, product_id=142)["product"]
+    assert "88 teclas" in product["conflict_reason"]
+    assert "specs" in product["authoritative_fields"]

@@ -46,6 +46,13 @@ a clean, testable increment and a meaningful Git commit.
   `Violões` as a substring, and `saxofone` must land in the empty woodwinds category). Category words inside a query
   become the category filter. Descriptions of conflicting records (A6) are excluded from search text, so "ibanez" does
   not return the Yamaha-named product 137. A shared `emporio/text.py` holds accent folding for validator and tools.
+- **Revision after comparing with a parallel implementation (Gemini, in Fernando's environment):** both agreed on the
+  core cases. From that version: price bounds use the price paid today (promotional when active), so ukulele 121
+  (R$ 549, R$ 439.20 on sale) fits "up to R$ 450"; loose names like "takamine gd 20" resolve to the GD20; conflicting
+  records expose `conflict_reason` and `authoritative_fields`. Kept from this version: strict category filtering
+  (ukulele 128 no longer appears as a "violão") and prefix name matching ("Fender Strato"). New in both: accessory
+  queries ("amplificador", "palhetas") return `out_of_scope_accessory` while "pré-amplificador" stays an instrument
+  feature, and Portuguese colors match English specs ("preto" -> "Black").
 
 ## Task 4 — Order verification, payment/hours rules, and complaint tools
 - [ ] Add `tzdata` to `requirements.txt` (Windows timezone support for `America/Campo_Grande`).
