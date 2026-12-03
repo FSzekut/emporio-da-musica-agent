@@ -9,19 +9,24 @@ a clean, testable increment and a meaningful Git commit.
 - [x] Add `pyproject.toml` (`src/` layout, `pytest` config) and `.env.example`.
 - [x] Create `src/emporio/__init__.py` and `src/emporio/config.py` (`Settings` dataclass reading `ANTHROPIC_API_KEY`,
   `ANTHROPIC_MODEL`, `DATA_DIR`, `OUTPUTS_DIR`, `STORE_TODAY`, `STORE_NOW`, `MAX_TOOL_ROUNDS`).
-- [ ] Copy the 7 challenge files locally into `data/` (verify `.gitignore` keeps them untracked).
+- [x] Copy the 7 challenge files locally into `data/` (verify `.gitignore` keeps them untracked).
 - **Done when:** `emporio.config.load_settings()` resolves defaults and env overrides cleanly.
 
 ## Task 2 — Data loader, PDF extraction, and two-tier validator
-- [ ] Add `pandas`, `pypdf`, and `pytest` to `requirements.txt`.
-- [ ] Implement `src/emporio/data/store.py` (`StoreData`, `AuditReport`, `DataWarning`, `is_available_for_purchase`).
-- [ ] Implement `src/emporio/data/loader.py` (load 6 CSVs + extract page-tagged text from `políticas_da_loja.pdf`).
-- [ ] Implement `src/emporio/data/validator.py`:
+- [x] Add `pandas`, `pypdf`, and `pytest` to `requirements.txt`.
+- [x] Implement `src/emporio/data/store.py` (`StoreData`, `AuditReport`, `DataWarning`, `is_available_for_purchase`).
+- [x] Implement `src/emporio/data/loader.py` (load 6 CSVs + extract page-tagged text from `políticas_da_loja.pdf`).
+- [x] Implement `src/emporio/data/validator.py`:
   - Hard validations (Spec 5.1) raising `DataValidationError` with detailed findings.
   - Soft quality checks (Spec 5.2) producing structured `DataWarning` entries (including `PRODUCT_RECORD_CONFLICT`
     detection on IDs 135–144).
-- [ ] Add `tests/test_data_validation.py` covering synthetic hard-failure cases and the real challenge dataset audit.
+- [x] Add `tests/test_data_validation.py` covering synthetic hard-failure cases and the real challenge dataset audit.
 - **Done when:** `pytest tests/test_data_validation.py` passes and detects all expected anomalies on the real dataset.
+- **Findings while implementing (2026-12-03):**
+  - `PRODUCT_RECORD_CONFLICT` flags exactly **135, 136, 137, 139, 140, 142, 144**. 136 is caught through a model hint
+    ("Precision" is a Fender model under an Ibanez name). **138, 141 and 143 are consistent** and are not flagged.
+  - In `specs`, the key `strings` means two things: a count in basses and electric guitars ("4", "6") and the string
+    material in acoustic guitars ("nylon", "steel"). The count check compares numeric values only.
 
 ## Task 3 — Catalog and promotion tools
 - [ ] Implement `src/emporio/tools/catalog.py`:
