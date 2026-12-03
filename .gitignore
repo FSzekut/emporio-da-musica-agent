@@ -1,0 +1,18 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+
+# Secrets
+.env
+
+# Challenge materials: provided by Artefact, not redistributed (see data/README.md)
+data/*
+!data/README.md
+
+# Generated output
+outputs/
+logs/
+*.db
