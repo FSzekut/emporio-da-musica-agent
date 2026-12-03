@@ -1,0 +1,93 @@
+# Tasks 001: Empório da Música customer service agent
+
+Ordered implementation plan derived from [`spec.md`](spec.md) and [`plan.md`](plan.md). Each task is scoped to produce
+a clean, testable increment and a meaningful Git commit.
+
+---
+
+## Task 1 — Project scaffold and configuration
+- [x] Add `pyproject.toml` (`src/` layout, `pytest` config) and `.env.example`.
+- [x] Create `src/emporio/__init__.py` and `src/emporio/config.py` (`Settings` dataclass reading `ANTHROPIC_API_KEY`,
+  `ANTHROPIC_MODEL`, `DATA_DIR`, `OUTPUTS_DIR`, `STORE_TODAY`, `STORE_NOW`, `MAX_TOOL_ROUNDS`).
+- [ ] Copy the 7 challenge files locally into `data/` (verify `.gitignore` keeps them untracked).
+- **Done when:** `emporio.config.load_settings()` resolves defaults and env overrides cleanly.
+
+## Task 2 — Data loader, PDF extraction, and two-tier validator
+- [ ] Add `pandas`, `pypdf`, and `pytest` to `requirements.txt`.
+- [ ] Implement `src/emporio/data/store.py` (`StoreData`, `AuditReport`, `DataWarning`, `is_available_for_purchase`).
+- [ ] Implement `src/emporio/data/loader.py` (load 6 CSVs + extract page-tagged text from `políticas_da_loja.pdf`).
+- [ ] Implement `src/emporio/data/validator.py`:
+  - Hard validations (Spec 5.1) raising `DataValidationError` with detailed findings.
+  - Soft quality checks (Spec 5.2) producing structured `DataWarning` entries (including `PRODUCT_RECORD_CONFLICT`
+    detection on IDs 135–144).
+- [ ] Add `tests/test_data_validation.py` covering synthetic hard-failure cases and the real challenge dataset audit.
+- **Done when:** `pytest tests/test_data_validation.py` passes and detects all expected anomalies on the real dataset.
+
+## Task 3 — Catalog and promotion tools
+- [ ] Implement `src/emporio/tools/catalog.py`:
+  - `list_categories`
+  - `search_products` (accent-insensitive search, price bounds, availability rule, empty-category signal, active promo
+    enrichment)
+  - `get_product_details` (ID or name lookup, conflict warning flag, active/inactive promo info, similar available
+    alternatives for unavailable items)
+  - `list_active_promotions` (including expired campaign lookup transparency)
+- [ ] Add `tests/test_catalog_tools.py` covering Takamine GD20, acoustic guitars <= R$ 1,000, out-of-stock (96),
+  discontinued with stock (136), coming soon (130), empty categories (6/7/8), active vs. Black Friday promos, and
+  record conflict flags (135–144).
+- **Done when:** `pytest tests/test_catalog_tools.py` passes.
+
+## Task 4 — Order verification, payment/hours rules, and complaint tools
+- [ ] Add `tzdata` to `requirements.txt` (Windows timezone support for `America/Campo_Grande`).
+- [ ] Implement `src/emporio/tools/orders.py`:
+  - `get_order_status` with strict FR6 verification (case-insensitive email, digits-only phone, uniform failure message,
+    duplicate-email disambiguation by `order_id`) and return/warranty eligibility calculation against `STORE_TODAY`
+    (A1, A8).
+- [ ] Implement `src/emporio/tools/policies.py`:
+  - `calculate_purchase_conditions` (PIX 5% non-cumulativeness, tiered installments 3.1, split payment > R$ 2,000,
+    Campo Grande metro shipping).
+  - `get_opening_hours_status` (Mon–Fri 09:00–18:00, Sat 09:00–13:00, closed Sun, next opening window).
+- [ ] Implement `src/emporio/tools/complaints.py`:
+  - `register_complaint` writing structured JSONL entries to `outputs/complaints.jsonl` (A5).
+- [ ] Add `tests/test_order_tools.py` and `tests/test_policy_tools.py`.
+- **Done when:** `pytest tests/test_order_tools.py tests/test_policy_tools.py` passes.
+
+## Task 5 — Tool registry, cached system prompt, and Claude agent core
+- [ ] Add `anthropic` and `python-dotenv` to `requirements.txt`.
+- [ ] Implement `src/emporio/tools/registry.py` with typed Anthropic tool schemas and a safe dispatcher.
+- [ ] Implement `src/emporio/agent/prompt.py` with two-block system prompt (static cached block with persona, rules,
+  contradiction resolutions and full manual + dynamic uncached block with `STORE_TODAY` and Campo Grande hours status).
+- [ ] Implement `src/emporio/agent/core.py` (`CustomerAgent`, `AgentTurn`, `ToolCallTrace`, multi-round tool-use loop,
+  in-session memory, injectable client).
+- [ ] Add `tests/test_agent_loop.py` with a mocked Anthropic client covering tool execution, follow-up memory, loop cap,
+  and cache-control block layout.
+- **Done when:** `pytest` passes across all offline test suites.
+
+## Task 6 — Interactive CLI and data audit command
+- [ ] Implement `src/emporio/cli.py` and `src/emporio/__main__.py`:
+  - Interactive chat loop (`/sair`, `/limpar`, `/audit`, `/debug`).
+  - `--audit` mode to load/validate data and print the audit report without requiring an API key.
+- [ ] Smoke-test `--audit` and interactive chat locally against Claude API.
+- **Done when:** CLI starts cleanly, displays audit output accurately, and handles live multi-turn Portuguese chats.
+
+## Task 7 — Automated evaluation suite and example transcripts
+- [ ] Create `eval/cases.py` and `eval/run_eval.py` covering every scenario in Spec Section 7 with deterministic tool
+  and grounded-value assertions.
+- [ ] Run the evaluation suite against the live Anthropic API and refine prompts/tools if any failure surfaces.
+- [ ] Capture 4–5 diverse, realistic conversations in `examples/` (`.md`), including at least two non-trivial
+  multi-turn cases combining live data lookups and policy rule application (e.g., return eligibility on an order,
+  active vs. expired promotion + PIX rule, discontinued/out-of-stock alternative recommendation, scope/verification
+  guardrail).
+- **Done when:** All evaluation cases pass and `examples/` contains clean, verified transcripts.
+
+## Task 8 — Final README and pre-submission check
+- [ ] Write complete English `README.md` covering:
+  - Setup, data placement, environment variables, and run/test/eval commands;
+  - Technical decisions and rationale (function calling, prompt caching vs. RAG, Pandas vs. SQL, Claude model choice,
+    CLI, session memory);
+  - Data validation design, observed anomalies, and documented assumptions (A1–A9);
+  - Evaluation results and pointers to `examples/`;
+  - Known limitations and next steps;
+  - Clear explanation of how AI coding assistants were used in the workflow.
+- [ ] Verify `git status` / `git log`: clean commit progression, no challenge files in `data/` committed, no `.env` or
+  `outputs/` committed.
+- **Done when:** Repository is ready to share before the 2026-12-04 23:59 deadline.
