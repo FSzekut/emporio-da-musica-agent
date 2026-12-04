@@ -103,11 +103,15 @@ a clean, testable increment and a meaningful Git commit.
   two questions answered with the right tools and prices; on the second, 25,377 input tokens came from the cache.
 
 ## Task 6 — Interactive CLI and data audit command
-- [ ] Implement `src/emporio/cli.py` and `src/emporio/__main__.py`:
+- [x] Implement `src/emporio/cli.py` and `src/emporio/__main__.py`:
   - Interactive chat loop (`/sair`, `/limpar`, `/audit`, `/debug`).
   - `--audit` mode to load/validate data and print the audit report without requiring an API key.
-- [ ] Smoke-test `--audit` and interactive chat locally against Claude API.
+- [x] Smoke-test `--audit` and interactive chat locally against Claude API.
 - **Done when:** CLI starts cleanly, displays audit output accurately, and handles live multi-turn Portuguese chats.
+- **Notes (2026-12-03):** `python -m emporio` needs the package installed (`uv pip install -e .`). Live run: a return
+  request on order 4 got the three windows with manual items, the estimated-receipt caveat, the manufacturer
+  warranty and the next opening of the team; an accessory request was redirected. To refine in Task 7: the accessory
+  redirect is correct but blunt ("você vai ter que procurar em outro lugar").
 
 ## Task 7 — Automated evaluation suite and example transcripts
 - [ ] Create `eval/cases.py` and `eval/run_eval.py` covering every scenario in Spec Section 7 with deterministic tool
