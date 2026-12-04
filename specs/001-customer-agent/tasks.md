@@ -160,3 +160,7 @@ a clean, testable increment and a meaningful Git commit.
   fixed), and output tokens 7,702 vs 7,665. No saving at `low` for this workload, so `medium` stays. About US$ 0.009
   per conversation.
 - **Done when:** 137 offline tests pass and the eval passes with the new case.
+- [x] Architecture and sequence diagrams in `docs/` (HTML sources, SVG and PNG exports), in the portfolio palette,
+  checked with the diagram skill's geometry and accessibility scripts and reviewed as rendered previews. README gains
+  the diagrams, a Security section and a Cost and tokens section with measured numbers.
+- **Final full eval (2026-12-04): 21/21**, about US$ 0.19 for the suite, 92% of input tokens from cache.

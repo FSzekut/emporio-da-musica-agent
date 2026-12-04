@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg viewBox="0 0 960 600" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="architecture-title architecture-desc" id="architecture-root">
+      <title id="architecture-title">Empório da Música agent architecture</title>
+      <desc id="architecture-desc">A customer message goes to an agent loop that calls Claude and runs validated tools over the store data; only the verified order tool can reach customer personal data.</desc>
+      <defs>
+      <style>@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500;600&amp;family=Noto+Serif:ital@0;1&amp;family=Noto+Sans+KR:wght@400;500;600&amp;family=Noto+Serif+KR:wght@400&amp;family=Noto+Sans+TC:wght@400;500;600&amp;family=Noto+Serif+TC:wght@400&amp;display=swap');
+      #architecture-root { font-family: Inter, system-ui, sans-serif; color: #ededef; }
+      #architecture-root .scroll { overflow-x: auto; }</style>
+    <marker id="architecture-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#8a8f98"/></marker>
+    <marker id="architecture-arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#7c86e8"/></marker>
+    <marker id="architecture-arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#4ade80"/></marker>
+      </defs>
+      <rect width="100%" height="100%" fill="#050506"/>
+
+  <rect x="808" y="348" width="144" height="120" rx="8" fill="#7c86e8" stroke="rgba(124,134,232,0.5)" stroke-width="1" stroke-dasharray="4,4" fill-opacity="0.05"/>
+  <rect x="828" y="342" width="104" height="12" rx="2" fill="#050506"/>
+  <text x="880" y="351" fill="#b4b6bd" font-size="7" font-family="ui-monospace, SFMono-Regular, &quot;SF Mono&quot;, Menlo, Consolas, monospace" text-anchor="middle" letter-spacing="0.14em">PERSONAL DATA · LGPD</text>
+
+  <line x1="168" y1="248" x2="216" y2="248" stroke="#8a8f98" stroke-width="1.2" marker-end="url(#architecture-arrow)"/>
+  <line x1="268" y1="216" x2="268" y2="136" stroke="#4ade80" stroke-width="1.2" marker-end="url(#architecture-arrow-link)"/>
+  <line x1="324" y1="136" x2="324" y2="216" stroke="#4ade80" stroke-width="1" stroke-dasharray="4,3" marker-end="url(#architecture-arrow-link)"/>
+  <line x1="376" y1="248" x2="424" y2="248" stroke="#8a8f98" stroke-width="1.2" marker-end="url(#architecture-arrow)"/>
+  <path d="M 568,232 H 584 Q 592,232 592,224 V 136 Q 592,128 600,128 H 616" fill="none" stroke="#8a8f98" stroke-width="1.2" marker-end="url(#architecture-arrow)"/>
+  <line x1="568" y1="248" x2="616" y2="248" stroke="#8a8f98" stroke-width="1.2" marker-end="url(#architecture-arrow)"/>
+  <path d="M 568,264 H 584 Q 592,264 592,272 V 404 Q 592,412 600,412 H 616" fill="none" stroke="#8a8f98" stroke-width="1.2" marker-end="url(#architecture-arrow)"/>
+  <path d="M 776,128 H 792 Q 800,128 800,136 V 160 Q 800,168 808,168 H 824" fill="none" stroke="#8a8f98" stroke-width="1.2" marker-end="url(#architecture-arrow)"/>
+  <path d="M 776,236 H 788 Q 796,236 796,228 V 200 Q 796,192 804,192 H 824" fill="none" stroke="#8a8f98" stroke-width="1.2" marker-end="url(#architecture-arrow)"/>
+  <line x1="776" y1="416" x2="824" y2="416" stroke="#7c86e8" stroke-width="1.4" marker-end="url(#architecture-arrow-accent)"/>
+  <path d="M 776,260 H 868 Q 876,260 876,268 V 332" fill="none" stroke="#8a8f98" stroke-width="1" stroke-dasharray="4,3"/>
+  <line x1="866" y1="336" x2="886" y2="336" stroke="#8a8f98" stroke-width="1.6"/>
+
+  <rect x="180" y="228" width="24" height="12" rx="2" fill="#050506"/>
+  <text x="192" y="237" fill="#b4b6bd" font-size="8" font-family="ui-monospace, SFMono-Regular, &quot;SF Mono&quot;, Menlo, Consolas, monospace" text-anchor="middle" letter-spacing="0.06em">ASK</text>
+
+  <rect x="172" y="160" width="68" height="12" rx="2" fill="#050506"/>
+  <text x="206" y="169" fill="#4ade80" font-size="8" font-family="ui-monospace, SFMono-Regular, &quot;SF Mono&quot;, Menlo, Consolas, monospace" text-anchor="middle" letter-spacing="0.06em">PROMPT+TOOLS</text>
+
+  <rect x="336" y="160" width="72" height="12" rx="2" fill="#050506"/>
+  <text x="372" y="169" fill="#4ade80" font-size="8" font-family="ui-monospace, SFMono-Regular, &quot;SF Mono&quot;, Menlo, Consolas, monospace" text-anchor="middle" letter-spacing="0.06em">TOOL USE/TEXT</text>
+
+  <rect x="384" y="228" width="32" height="12" rx="2" fill="#050506"/>
+  <text x="400" y="237" fill="#b4b6bd" font-size="8" font-family="ui-monospace, SFMono-Regular, &quot;SF Mono&quot;, Menlo, Consolas, monospace" text-anchor="middle" letter-spacing="0.06em">TOOLS</text>
+
+  <rect x="776" y="396" width="48" height="12" rx="2" fill="#050506"/>
+  <text x="800" y="405" fill="#7c86e8" font-size="8" font-family="ui-monospace, SFMono-Regular, &quot;SF Mono&quot;, Menlo, Consolas, monospace" text-anchor="middle" letter-spacing="0.06em">VERIFIED</text>
+
+  <rect x="884" y="288" width="48" height="12" rx="2" fill="#050506"/>
+  <text x="908" y="297" fill="#b4b6bd" font-size="8" font-family="ui-monospace, SFMono-Regular, &quot;SF Mono&quot;, Menlo, Consolas, monospace" text-anchor="middle" letter-spacing="0.06em">NO ROUTE</text>
+
+  <rect x="40" y="216" width="128" height="64" rx="6" fill="#050506"/>
+  <rect x="40" y="216" width="128" height="64" rx="6" fill="#8a8f98" stroke="#b4b6bd" stroke-width="1" fill-opacity="0.10"/>
+  <rect x="48" y="224" width="32" height="12" rx="2" fill="none" stroke="#b4b6bd" stroke-opacity="0.5" stroke-width="0.8"/>
+  <text x="64" y="233" fill="#b4b6bd" font-size="7" font-family="ui-monospace, SFMono-Regular, &quot;SF Mono&quot;, Menlo, Consolas, monospace" text-anchor="middle" letter-spacing="0.08em">USER</text>
+  <text x="104" y="254" fill="#ededef" font-size="12" font-weight="600" font-family="Inter, system-ui, sans-serif" text-anchor="middle">Customer</text>
+  <text x="104" y="270" fill="#8a8f98" font-size="9" font-family="ui-monospace, SFMono-Regular, &quot;SF Mono&quot;, Menlo, Consolas, monospace" text-anchor="middle">CLI chat · evals</text>
+
+  <rect x="216" y="72" width="160" height="64" rx="6" fill="#050506"/>
+  <rect x="216" y="72" width="160" height="64" rx="6" fill="#4ade80" stroke="#4ade80" stroke-width="1" fill-opacity="0.05"/>
+  <rect x="224" y="80" width="28" height="12" rx="2" fill="none" stroke="#4ade80" stroke-opacity="0.5" stroke-width="0.8"/>
+  <text x="238" y="89" fill="#4ade80" font-size="7" font-family="ui-monospace, SFMono-Regular, &quot;SF Mono&quot;, Menlo, Consolas, monospace" text-anchor="middle" letter-spacing="0.08em">API</text>
+  <text x="296" y="110" fill="#ededef" font-size="12" font-weight="600" font-family="Inter, system-ui, sans-serif" text-anchor="middle">Claude Sonnet 5.5</text>
+  <text x="296" y="126" fill="#8a8f98" font-size="9" font-family="ui-monospace, SFMono-Regular, &quot;SF Mono&quot;, Menlo, Consolas, monospace" text-anchor="middle">manual + rules cached</text>
+
+  <rect x="216" y="216" width="160" height="64" rx="6" fill="#050506"/>
+  <rect x="216" y="216" width="160" height="64" rx="6" fill="#5e6ad2" stroke="#7c86e8" stroke-width="1" fill-opacity="0.15"/>
+  <rect x="224" y="224" width="32" height="12" rx="2" fill="none" stroke="#7c86e8" stroke-opacity="0.5" stroke-width="0.8"/>
+  <text x="240" y="233" fill="#7c86e8" font-size="7" font-family="ui-monospace, SFMono-Regular, &quot;SF Mono&quot;, Menlo, Consolas, monospace" text-anchor="middle" letter-spacing="0.08em">CORE</text>
+  <text x="296" y="254" fill="#ededef" font-size="12" font-weight="600" font-family="Inter, system-ui, sans-serif" text-anchor="middle">Agent loop</text>
+  <text x="296" y="270" fill="#8a8f98" font-size="9" font-family="ui-monospace, SFMono-Regular, &quot;SF Mono&quot;, Menlo, Consolas, monospace" text-anchor="middle">history · max 8 rounds</text>
+
+  <rect x="424" y="216" width="144" height="64" rx="6" fill="#050506"/>
+  <rect x="424" y="216" width="144" height="64" rx="6" fill="#0b0b0e" stroke="#ededef" stroke-width="1"/>
+  <rect x="432" y="224" width="28" height="12" rx="2" fill="none" stroke="#ededef" stroke-opacity="0.5" stroke-width="0.8"/>
+  <text x="446" y="233" fill="#ededef" font-size="7" font-family="ui-monospace, SFMono-Regular, &quot;SF Mono&quot;, Menlo, Consolas, monospace" text-anchor="middle" letter-spacing="0.08em">REG</text>
+  <text x="496" y="254" fill="#ededef" font-size="12" font-weight="600" font-family="Inter, system-ui, sans-serif" text-anchor="middle">Tool dispatcher</text>
+  <text x="496" y="270" fill="#8a8f98" font-size="9" font-family="ui-monospace, SFMono-Regular, &quot;SF Mono&quot;, Menlo, Consolas, monospace" text-anchor="middle">validates · never raises</text>
+
+  <rect x="616" y="96" width="160" height="64" rx="6" fill="#050506"/>
+  <rect x="616" y="96" width="160" height="64" rx="6" fill="#0b0b0e" stroke="#ededef" stroke-width="1"/>
+  <rect x="624" y="104" width="40" height="12" rx="2" fill="none" stroke="#ededef" stroke-opacity="0.5" stroke-width="0.8"/>
+  <text x="644" y="113" fill="#ededef" font-size="7" font-family="ui-monospace, SFMono-Regular, &quot;SF Mono&quot;, Menlo, Consolas, monospace" text-anchor="middle" letter-spacing="0.08em">TOOLS</text>
+  <text x="696" y="134" fill="#ededef" font-size="12" font-weight="600" font-family="Inter, system-ui, sans-serif" text-anchor="middle">Catalog tools</text>
+  <text x="696" y="150" fill="#8a8f98" font-size="9" font-family="ui-monospace, SFMono-Regular, &quot;SF Mono&quot;, Menlo, Consolas, monospace" text-anchor="middle">search · details · promos</text>
+
+  <rect x="616" y="216" width="160" height="64" rx="6" fill="#050506"/>
+  <rect x="616" y="216" width="160" height="64" rx="6" fill="#0b0b0e" stroke="#ededef" stroke-width="1"/>
+  <rect x="624" y="224" width="40" height="12" rx="2" fill="none" stroke="#ededef" stroke-opacity="0.5" stroke-width="0.8"/>
+  <text x="644" y="233" fill="#ededef" font-size="7" font-family="ui-monospace, SFMono-Regular, &quot;SF Mono&quot;, Menlo, Consolas, monospace" text-anchor="middle" letter-spacing="0.08em">TOOLS</text>
+  <text x="696" y="254" fill="#ededef" font-size="12" font-weight="600" font-family="Inter, system-ui, sans-serif" text-anchor="middle">Policy tools</text>
+  <text x="696" y="270" fill="#8a8f98" font-size="9" font-family="ui-monospace, SFMono-Regular, &quot;SF Mono&quot;, Menlo, Consolas, monospace" text-anchor="middle">pricing · complaints</text>
+
+  <rect x="616" y="380" width="160" height="64" rx="6" fill="#050506"/>
+  <rect x="616" y="380" width="160" height="64" rx="6" fill="#0b0b0e" stroke="#ededef" stroke-width="1"/>
+  <rect x="624" y="388" width="32" height="12" rx="2" fill="none" stroke="#ededef" stroke-opacity="0.5" stroke-width="0.8"/>
+  <text x="640" y="397" fill="#ededef" font-size="7" font-family="ui-monospace, SFMono-Regular, &quot;SF Mono&quot;, Menlo, Consolas, monospace" text-anchor="middle" letter-spacing="0.08em">GATE</text>
+  <text x="696" y="418" fill="#ededef" font-size="12" font-weight="600" font-family="Inter, system-ui, sans-serif" text-anchor="middle">Order status</text>
+  <text x="696" y="434" fill="#8a8f98" font-size="9" font-family="ui-monospace, SFMono-Regular, &quot;SF Mono&quot;, Menlo, Consolas, monospace" text-anchor="middle">verify · lock after 3</text>
+
+  <rect x="824" y="148" width="120" height="64" rx="6" fill="#050506"/>
+  <rect x="824" y="148" width="120" height="64" rx="6" fill="#ededef" stroke="#8a8f98" stroke-width="1" fill-opacity="0.05"/>
+  <rect x="832" y="156" width="32" height="12" rx="2" fill="none" stroke="#8a8f98" stroke-opacity="0.5" stroke-width="0.8"/>
+  <text x="848" y="165" fill="#b4b6bd" font-size="7" font-family="ui-monospace, SFMono-Regular, &quot;SF Mono&quot;, Menlo, Consolas, monospace" text-anchor="middle" letter-spacing="0.08em">DATA</text>
+  <text x="884" y="186" fill="#ededef" font-size="12" font-weight="600" font-family="Inter, system-ui, sans-serif" text-anchor="middle">Store data</text>
+  <text x="884" y="202" fill="#8a8f98" font-size="9" font-family="ui-monospace, SFMono-Regular, &quot;SF Mono&quot;, Menlo, Consolas, monospace" text-anchor="middle">catalog · manual</text>
+
+  <rect x="824" y="384" width="112" height="64" rx="6" fill="#050506"/>
+  <rect x="824" y="384" width="112" height="64" rx="6" fill="#ededef" stroke="#8a8f98" stroke-width="1" fill-opacity="0.05"/>
+  <rect x="832" y="392" width="28" height="12" rx="2" fill="none" stroke="#8a8f98" stroke-opacity="0.5" stroke-width="0.8"/>
+  <text x="846" y="401" fill="#b4b6bd" font-size="7" font-family="ui-monospace, SFMono-Regular, &quot;SF Mono&quot;, Menlo, Consolas, monospace" text-anchor="middle" letter-spacing="0.08em">PII</text>
+  <text x="880" y="422" fill="#ededef" font-size="12" font-weight="600" font-family="Inter, system-ui, sans-serif" text-anchor="middle">Customer data</text>
+  <text x="880" y="438" fill="#8a8f98" font-size="9" font-family="ui-monospace, SFMono-Regular, &quot;SF Mono&quot;, Menlo, Consolas, monospace" text-anchor="middle">customers · orders</text>
+
+  <text x="40" y="380" fill="#b4b6bd" font-size="15" font-style="italic" font-family="'Instrument Serif', serif">Every price, stock level and order</text>
+  <text x="40" y="400" fill="#b4b6bd" font-size="15" font-style="italic" font-family="'Instrument Serif', serif">detail in a reply comes from a tool</text>
+  <text x="40" y="420" fill="#b4b6bd" font-size="15" font-style="italic" font-family="'Instrument Serif', serif">result, never from the model's memory.</text>
+
+  <line x1="40" y1="508" x2="920" y2="508" stroke="rgba(237,237,239,0.1)" stroke-width="0.8"/>
+  <text x="40" y="534" fill="#8a8f98" font-size="8" font-family="ui-monospace, SFMono-Regular, &quot;SF Mono&quot;, Menlo, Consolas, monospace" letter-spacing="0.14em">LEGEND</text>
+  <g transform="translate(120,532)"><rect x="0" y="-8" width="24" height="12" rx="3" fill="#5e6ad2" stroke="#7c86e8" stroke-width="1" fill-opacity="0.15"/><text x="32" y="2" fill="#b4b6bd" font-size="9" font-family="ui-monospace, SFMono-Regular, &quot;SF Mono&quot;, Menlo, Consolas, monospace">Focal: the agent loop</text></g>
+  <g transform="translate(297,532)"><line x1="0" y1="-2" x2="24" y2="-2" stroke="#4ade80" stroke-width="1.2"/><text x="32" y="2" fill="#b4b6bd" font-size="9" font-family="ui-monospace, SFMono-Regular, &quot;SF Mono&quot;, Menlo, Consolas, monospace">External API call</text></g>
+  <g transform="translate(451,532)"><line x1="0" y1="-2" x2="24" y2="-2" stroke="#7c86e8" stroke-width="1.4"/><text x="32" y="2" fill="#b4b6bd" font-size="9" font-family="ui-monospace, SFMono-Regular, &quot;SF Mono&quot;, Menlo, Consolas, monospace">Verified access</text></g>
+  <g transform="translate(594,532)"><line x1="0" y1="-2" x2="20" y2="-2" stroke="#8a8f98" stroke-width="1" stroke-dasharray="4,3"/><line x1="22" y1="-8" x2="22" y2="4" stroke="#8a8f98" stroke-width="1.6"/><text x="32" y="2" fill="#b4b6bd" font-size="9" font-family="ui-monospace, SFMono-Regular, &quot;SF Mono&quot;, Menlo, Consolas, monospace">Blocked route</text></g>
+  <g transform="translate(726,532)"><rect x="0" y="-8" width="24" height="12" rx="3" fill="#7c86e8" stroke="rgba(124,134,232,0.5)" stroke-width="1" stroke-dasharray="4,4" fill-opacity="0.05"/><text x="32" y="2" fill="#b4b6bd" font-size="9" font-family="ui-monospace, SFMono-Regular, &quot;SF Mono&quot;, Menlo, Consolas, monospace">Trust boundary</text></g>
+    </svg>

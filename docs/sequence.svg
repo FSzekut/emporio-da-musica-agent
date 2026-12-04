@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg viewBox="0 0 960 600" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="sequence-title sequence-desc" id="sequence-root">
+      <title id="sequence-title">Answering a return request for order 4</title>
+      <desc id="sequence-desc">The customer gives an order number and e-mail; Claude asks for the order tool, which returns the order and its return windows only when the contact matches, and the agent replies with the rules and dates.</desc>
+      <defs>
+      <style>@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500;600&amp;family=Noto+Serif:ital@0;1&amp;family=Noto+Sans+KR:wght@400;500;600&amp;family=Noto+Serif+KR:wght@400&amp;family=Noto+Sans+TC:wght@400;500;600&amp;family=Noto+Serif+TC:wght@400&amp;display=swap');
+      #sequence-root { font-family: Inter, system-ui, sans-serif; color: #ededef; }
+      #sequence-root .scroll { overflow-x: auto; }</style>
+    <marker id="sequence-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#8a8f98"/></marker>
+    <marker id="sequence-arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#7c86e8"/></marker>
+    <marker id="sequence-arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#4ade80"/></marker>
+      </defs>
+      <rect width="100%" height="100%" fill="#050506"/>
+
+  <rect x="664" y="244" width="240" height="136" rx="4" fill="#ededef" stroke="rgba(237,237,239,0.22)" stroke-width="1" fill-opacity="0.04"/>
+  <rect x="664" y="244" width="40" height="16" rx="2" fill="#050506" stroke="rgba(237,237,239,0.22)" stroke-width="1"/>
+  <text x="684" y="256" fill="#8a8f98" font-size="8" font-family="ui-monospace, SFMono-Regular, &quot;SF Mono&quot;, Menlo, Consolas, monospace" text-anchor="middle" letter-spacing="0.12em">ALT</text>
+  <text x="712" y="256" fill="#8a8f98" font-size="8" font-family="ui-monospace, SFMono-Regular, &quot;SF Mono&quot;, Menlo, Consolas, monospace" letter-spacing="0.04em">[contact matches]</text>
+  <line x1="672" y1="316" x2="896" y2="316" stroke="rgba(237,237,239,0.2)" stroke-width="1" stroke-dasharray="4,3"/>
+  <text x="704" y="336" fill="#8a8f98" font-size="8" font-family="ui-monospace, SFMono-Regular, &quot;SF Mono&quot;, Menlo, Consolas, monospace" letter-spacing="0.04em">[no match: count +1, lock at 3]</text>
+  <line x1="112" y1="80" x2="112" y2="492" stroke="rgba(237,237,239,0.2)" stroke-width="1" stroke-dasharray="3,3"/>
+  <line x1="304" y1="80" x2="304" y2="492" stroke="rgba(237,237,239,0.2)" stroke-width="1" stroke-dasharray="3,3"/>
+  <line x1="496" y1="80" x2="496" y2="492" stroke="rgba(237,237,239,0.2)" stroke-width="1" stroke-dasharray="3,3"/>
+  <line x1="688" y1="80" x2="688" y2="492" stroke="rgba(237,237,239,0.2)" stroke-width="1" stroke-dasharray="3,3"/>
+  <line x1="880" y1="80" x2="880" y2="492" stroke="rgba(237,237,239,0.2)" stroke-width="1" stroke-dasharray="3,3"/>
+  <rect x="300" y="112" width="8" height="368" fill="#ededef" stroke="#7c86e8" stroke-width="0.8" fill-opacity="0.06"/>
+  <rect x="492" y="140" width="8" height="36" fill="#ededef" stroke="#8a8f98" stroke-width="0.8" fill-opacity="0.06"/>
+  <rect x="492" y="416" width="8" height="36" fill="#ededef" stroke="#8a8f98" stroke-width="0.8" fill-opacity="0.06"/>
+  <rect x="684" y="196" width="8" height="200" fill="#ededef" stroke="#8a8f98" stroke-width="0.8" fill-opacity="0.06"/>
+  <rect x="876" y="224" width="8" height="144" fill="#ededef" stroke="#8a8f98" stroke-width="0.8" fill-opacity="0.06"/>
+  <line x1="116" y1="116" x2="300" y2="116" stroke="#8a8f98" stroke-width="1.2" marker-end="url(#sequence-arrow)"/>
+  <line x1="308" y1="144" x2="492" y2="144" stroke="#4ade80" stroke-width="1.2" marker-end="url(#sequence-arrow-link)"/>
+  <line x1="492" y1="172" x2="308" y2="172" stroke="#4ade80" stroke-width="1" stroke-dasharray="4,3" marker-end="url(#sequence-arrow-link)"/>
+  <line x1="308" y1="200" x2="684" y2="200" stroke="#8a8f98" stroke-width="1.2" marker-end="url(#sequence-arrow)"/>
+  <line x1="692" y1="228" x2="876" y2="228" stroke="#8a8f98" stroke-width="1.2" marker-end="url(#sequence-arrow)"/>
+  <line x1="876" y1="300" x2="692" y2="300" stroke="#8a8f98" stroke-width="1" stroke-dasharray="4,3" marker-end="url(#sequence-arrow)"/>
+  <line x1="876" y1="364" x2="692" y2="364" stroke="#8a8f98" stroke-width="1" stroke-dasharray="4,3" marker-end="url(#sequence-arrow)"/>
+  <line x1="684" y1="392" x2="308" y2="392" stroke="#8a8f98" stroke-width="1" stroke-dasharray="4,3" marker-end="url(#sequence-arrow)"/>
+  <line x1="308" y1="420" x2="492" y2="420" stroke="#4ade80" stroke-width="1.2" marker-end="url(#sequence-arrow-link)"/>
+  <line x1="492" y1="448" x2="308" y2="448" stroke="#4ade80" stroke-width="1" stroke-dasharray="4,3" marker-end="url(#sequence-arrow-link)"/>
+  <line x1="300" y1="476" x2="116" y2="476" stroke="#7c86e8" stroke-width="1.4" marker-end="url(#sequence-arrow-accent)"/>
+
+  <rect x="174" y="96" width="68" height="12" rx="2" fill="#050506"/>
+  <text x="208" y="105" fill="#b4b6bd" font-size="8" font-family="ui-monospace, SFMono-Regular, &quot;SF Mono&quot;, Menlo, Consolas, monospace" text-anchor="middle" letter-spacing="0.06em">ORDER+E-MAIL</text>
+
+  <rect x="364" y="124" width="72" height="12" rx="2" fill="#050506"/>
+  <text x="400" y="133" fill="#4ade80" font-size="8" font-family="ui-monospace, SFMono-Regular, &quot;SF Mono&quot;, Menlo, Consolas, monospace" text-anchor="middle" letter-spacing="0.06em">CACHED PROMPT</text>
+
+  <rect x="376" y="152" width="48" height="12" rx="2" fill="#050506"/>
+  <text x="400" y="161" fill="#4ade80" font-size="8" font-family="ui-monospace, SFMono-Regular, &quot;SF Mono&quot;, Menlo, Consolas, monospace" text-anchor="middle" letter-spacing="0.06em">TOOL USE</text>
+
+  <rect x="376" y="180" width="48" height="12" rx="2" fill="#050506"/>
+  <text x="400" y="189" fill="#b4b6bd" font-size="8" font-family="ui-monospace, SFMono-Regular, &quot;SF Mono&quot;, Menlo, Consolas, monospace" text-anchor="middle" letter-spacing="0.06em">RUN TOOL</text>
+
+  <rect x="748" y="208" width="72" height="12" rx="2" fill="#050506"/>
+  <text x="784" y="217" fill="#b4b6bd" font-size="8" font-family="ui-monospace, SFMono-Regular, &quot;SF Mono&quot;, Menlo, Consolas, monospace" text-anchor="middle" letter-spacing="0.06em">MATCH CONTACT</text>
+
+  <rect x="748" y="280" width="72" height="12" rx="2" fill="#050506"/>
+  <text x="784" y="289" fill="#b4b6bd" font-size="8" font-family="ui-monospace, SFMono-Regular, &quot;SF Mono&quot;, Menlo, Consolas, monospace" text-anchor="middle" letter-spacing="0.06em">ORDER+WINDOWS</text>
+
+  <rect x="760" y="344" width="48" height="12" rx="2" fill="#050506"/>
+  <text x="784" y="353" fill="#b4b6bd" font-size="8" font-family="ui-monospace, SFMono-Regular, &quot;SF Mono&quot;, Menlo, Consolas, monospace" text-anchor="middle" letter-spacing="0.06em">NO MATCH</text>
+
+  <rect x="368" y="372" width="64" height="12" rx="2" fill="#050506"/>
+  <text x="400" y="381" fill="#b4b6bd" font-size="8" font-family="ui-monospace, SFMono-Regular, &quot;SF Mono&quot;, Menlo, Consolas, monospace" text-anchor="middle" letter-spacing="0.06em">TOOL RESULT</text>
+
+  <rect x="380" y="400" width="40" height="12" rx="2" fill="#050506"/>
+  <text x="400" y="409" fill="#4ade80" font-size="8" font-family="ui-monospace, SFMono-Regular, &quot;SF Mono&quot;, Menlo, Consolas, monospace" text-anchor="middle" letter-spacing="0.06em">RESULT</text>
+
+  <rect x="368" y="428" width="64" height="12" rx="2" fill="#050506"/>
+  <text x="400" y="437" fill="#4ade80" font-size="8" font-family="ui-monospace, SFMono-Regular, &quot;SF Mono&quot;, Menlo, Consolas, monospace" text-anchor="middle" letter-spacing="0.06em">ANSWER TEXT</text>
+
+  <rect x="172" y="456" width="72" height="12" rx="2" fill="#050506"/>
+  <text x="208" y="465" fill="#7c86e8" font-size="8" font-family="ui-monospace, SFMono-Regular, &quot;SF Mono&quot;, Menlo, Consolas, monospace" text-anchor="middle" letter-spacing="0.06em">RULES + DATES</text>
+
+  <rect x="36" y="24" width="152" height="56" rx="6" fill="#050506"/>
+  <rect x="36" y="24" width="152" height="56" rx="6" fill="#8a8f98" stroke="#b4b6bd" stroke-width="1" fill-opacity="0.10"/>
+  <rect x="44" y="32" width="32" height="12" rx="2" fill="none" stroke="#b4b6bd" stroke-opacity="0.5" stroke-width="0.8"/>
+  <text x="60" y="41" fill="#b4b6bd" font-size="7" font-family="ui-monospace, SFMono-Regular, &quot;SF Mono&quot;, Menlo, Consolas, monospace" text-anchor="middle" letter-spacing="0.08em">USER</text>
+  <text x="112" y="58" fill="#ededef" font-size="12" font-weight="600" font-family="Inter, system-ui, sans-serif" text-anchor="middle">Customer</text>
+  <text x="112" y="74" fill="#8a8f98" font-size="9" font-family="ui-monospace, SFMono-Regular, &quot;SF Mono&quot;, Menlo, Consolas, monospace" text-anchor="middle">CLI chat</text>
+
+  <rect x="228" y="24" width="152" height="56" rx="6" fill="#050506"/>
+  <rect x="228" y="24" width="152" height="56" rx="6" fill="#5e6ad2" stroke="#7c86e8" stroke-width="1" fill-opacity="0.15"/>
+  <rect x="236" y="32" width="32" height="12" rx="2" fill="none" stroke="#7c86e8" stroke-opacity="0.5" stroke-width="0.8"/>
+  <text x="252" y="41" fill="#7c86e8" font-size="7" font-family="ui-monospace, SFMono-Regular, &quot;SF Mono&quot;, Menlo, Consolas, monospace" text-anchor="middle" letter-spacing="0.08em">CORE</text>
+  <text x="304" y="58" fill="#ededef" font-size="12" font-weight="600" font-family="Inter, system-ui, sans-serif" text-anchor="middle">Agent loop</text>
+  <text x="304" y="74" fill="#8a8f98" font-size="9" font-family="ui-monospace, SFMono-Regular, &quot;SF Mono&quot;, Menlo, Consolas, monospace" text-anchor="middle">core.py</text>
+
+  <rect x="420" y="24" width="152" height="56" rx="6" fill="#050506"/>
+  <rect x="420" y="24" width="152" height="56" rx="6" fill="#4ade80" stroke="#4ade80" stroke-width="1" fill-opacity="0.05"/>
+  <rect x="428" y="32" width="28" height="12" rx="2" fill="none" stroke="#4ade80" stroke-opacity="0.5" stroke-width="0.8"/>
+  <text x="442" y="41" fill="#4ade80" font-size="7" font-family="ui-monospace, SFMono-Regular, &quot;SF Mono&quot;, Menlo, Consolas, monospace" text-anchor="middle" letter-spacing="0.08em">API</text>
+  <text x="496" y="58" fill="#ededef" font-size="12" font-weight="600" font-family="Inter, system-ui, sans-serif" text-anchor="middle">Claude Sonnet 5.5</text>
+  <text x="496" y="74" fill="#8a8f98" font-size="9" font-family="ui-monospace, SFMono-Regular, &quot;SF Mono&quot;, Menlo, Consolas, monospace" text-anchor="middle">cached prompt</text>
+
+  <rect x="612" y="24" width="152" height="56" rx="6" fill="#050506"/>
+  <rect x="612" y="24" width="152" height="56" rx="6" fill="#0b0b0e" stroke="#ededef" stroke-width="1"/>
+  <rect x="620" y="32" width="28" height="12" rx="2" fill="none" stroke="#ededef" stroke-opacity="0.5" stroke-width="0.8"/>
+  <text x="634" y="41" fill="#ededef" font-size="7" font-family="ui-monospace, SFMono-Regular, &quot;SF Mono&quot;, Menlo, Consolas, monospace" text-anchor="middle" letter-spacing="0.08em">REG</text>
+  <text x="688" y="58" fill="#ededef" font-size="12" font-weight="600" font-family="Inter, system-ui, sans-serif" text-anchor="middle">Tool dispatcher</text>
+  <text x="688" y="74" fill="#8a8f98" font-size="9" font-family="ui-monospace, SFMono-Regular, &quot;SF Mono&quot;, Menlo, Consolas, monospace" text-anchor="middle">get_order_status</text>
+
+  <rect x="804" y="24" width="152" height="56" rx="6" fill="#050506"/>
+  <rect x="804" y="24" width="152" height="56" rx="6" fill="#ededef" stroke="#8a8f98" stroke-width="1" fill-opacity="0.05"/>
+  <rect x="812" y="32" width="32" height="12" rx="2" fill="none" stroke="#8a8f98" stroke-opacity="0.5" stroke-width="0.8"/>
+  <text x="828" y="41" fill="#b4b6bd" font-size="7" font-family="ui-monospace, SFMono-Regular, &quot;SF Mono&quot;, Menlo, Consolas, monospace" text-anchor="middle" letter-spacing="0.08em">DATA</text>
+  <text x="880" y="58" fill="#ededef" font-size="12" font-weight="600" font-family="Inter, system-ui, sans-serif" text-anchor="middle">Store data</text>
+  <text x="880" y="74" fill="#8a8f98" font-size="9" font-family="ui-monospace, SFMono-Regular, &quot;SF Mono&quot;, Menlo, Consolas, monospace" text-anchor="middle">orders · customers</text>
+
+  <line x1="40" y1="524" x2="920" y2="524" stroke="rgba(237,237,239,0.1)" stroke-width="0.8"/>
+  <text x="40" y="550" fill="#8a8f98" font-size="8" font-family="ui-monospace, SFMono-Regular, &quot;SF Mono&quot;, Menlo, Consolas, monospace" letter-spacing="0.14em">LEGEND</text>
+  <g transform="translate(120,548)"><line x1="0" y1="-2" x2="24" y2="-2" stroke="#8a8f98" stroke-width="1.2"/><text x="32" y="2" fill="#b4b6bd" font-size="9" font-family="ui-monospace, SFMono-Regular, &quot;SF Mono&quot;, Menlo, Consolas, monospace">Call</text></g>
+  <g transform="translate(206,548)"><line x1="0" y1="-2" x2="24" y2="-2" stroke="#4ade80" stroke-width="1.2"/><text x="32" y="2" fill="#b4b6bd" font-size="9" font-family="ui-monospace, SFMono-Regular, &quot;SF Mono&quot;, Menlo, Consolas, monospace">Claude API</text></g>
+  <g transform="translate(325,548)"><line x1="0" y1="-2" x2="24" y2="-2" stroke="#8a8f98" stroke-width="1" stroke-dasharray="4,3"/><text x="32" y="2" fill="#b4b6bd" font-size="9" font-family="ui-monospace, SFMono-Regular, &quot;SF Mono&quot;, Menlo, Consolas, monospace">Return</text></g>
+  <g transform="translate(422,548)"><line x1="0" y1="-2" x2="24" y2="-2" stroke="#7c86e8" stroke-width="1.4"/><text x="32" y="2" fill="#b4b6bd" font-size="9" font-family="ui-monospace, SFMono-Regular, &quot;SF Mono&quot;, Menlo, Consolas, monospace">Reply to customer</text></g>
+  <g transform="translate(580,548)"><rect x="0" y="-8" width="24" height="12" rx="2" fill="#ededef" stroke="rgba(237,237,239,0.22)" stroke-width="1" fill-opacity="0.04"/><text x="32" y="2" fill="#b4b6bd" font-size="9" font-family="ui-monospace, SFMono-Regular, &quot;SF Mono&quot;, Menlo, Consolas, monospace">Alternative paths</text></g>
+    </svg>
