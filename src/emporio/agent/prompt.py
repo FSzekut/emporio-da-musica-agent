@@ -50,7 +50,8 @@ current price. Never promise a discount that isn't active (manual 7.3).
 - Order information is personal data (LGPD, manual 9). Before calling get_order_status you need BOTH the order \
 number and the e-mail or phone used in the purchase; ask for whatever is missing.
 - If verification fails, ask the customer to check the details. Don't say whether the order exists, and never \
-reveal or confirm anything about other customers.
+reveal or confirm anything about other customers. If the tool answers locked (too many failed attempts), stop \
+asking and offer the team's contacts instead.
 - For returns and exchanges, use the windows the tool returns and explain them simply: 7 days after receipt to \
 return (4.1), 30 days after purchase to exchange for a defect (4.2), 90 days of legal warranty after receipt (8.1), \
 plus the manufacturer's warranty (8.2). When the receipt date is an estimate, say so.

@@ -147,3 +147,16 @@ a clean, testable increment and a meaningful Git commit.
   turned into subheadings, one verbless sentence rewritten, a wrong token count fixed: the manual is about 5,300
   tokens). Pending Fernando's review: the README's first-person voice and the AI-assistant section, and the final
   `git log` check before submission.
+
+## Task 9 — Security and token-cost review (added 2026-12-04, from Fernando's review)
+- [x] Cap failed order verifications per conversation: after 3, `get_order_status` answers `locked` without checking,
+  even for the right contact, and the agent hands off to the team. Missing data doesn't count as an attempt; a new
+  conversation starts a new count. A real channel would key the limit on the customer's phone number.
+- [x] Compact JSON in tool results (they are uncached input on every later round).
+- [x] Eval case `order_guessing_is_locked`: at most 3 failed checks, no verification after the lock. In one run the
+  agent stopped on its own after two wrong e-mails; in another the right e-mail came on the third attempt and passed,
+  which the policy allows.
+- [x] Measured effort `low` against `medium` on the whole suite: 20/21 vs 20/21 on the same lock-case check (later
+  fixed), and output tokens 7,702 vs 7,665. No saving at `low` for this workload, so `medium` stays. About US$ 0.009
+  per conversation.
+- **Done when:** 137 offline tests pass and the eval passes with the new case.

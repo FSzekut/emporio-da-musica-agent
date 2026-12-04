@@ -213,3 +213,34 @@ def test_dispatch_order_and_complaint_use_settings(store, settings) -> None:
     complaint = dispatch(ctx, "register_complaint", {"summary": "Chegou riscado", "order_id": 4})
     assert complaint.output["status"] == "registered"
     assert (settings.outputs_dir / "complaints.jsonl").is_file()
+
+
+def test_failed_verifications_lock_the_order_tool(store, settings) -> None:
+    ctx = ToolContext(store, settings)
+    for left in (2, 1, 0):
+        outcome = dispatch(ctx, "get_order_status", {"order_id": "10", "email_or_phone": "guess@x.com"})
+        assert outcome.output["verified"] is False and outcome.output["attempts_left"] == left
+    locked = dispatch(ctx, "get_order_status", {"order_id": "10", "email_or_phone": "bruno.martins@jmail.com"})
+    assert locked.output.get("locked") is True  # even the right e-mail is refused once locked
+    assert "8732" not in locked.as_content()
+
+
+def test_missing_data_does_not_count_as_a_failed_attempt(store, settings) -> None:
+    ctx = ToolContext(store, settings)
+    for _ in range(5):
+        dispatch(ctx, "get_order_status", {"order_id": "10"})
+    assert ctx.session.failed_verifications == 0
+    assert dispatch(ctx, "get_order_status", {"order_id": "10", "email_or_phone": "bruno.martins@jmail.com"}
+                    ).output["verified"] is True
+
+
+def test_new_conversation_resets_the_lock(store, settings) -> None:
+    agent = CustomerAgent(store, settings, client=FakeClient([]))
+    agent.context.session.failed_verifications = 3
+    agent.reset()
+    assert agent.context.session.failed_verifications == 0
+
+
+def test_tool_results_are_compact_json(store, settings) -> None:
+    content = dispatch(ToolContext(store, settings), "list_categories", {}).as_content()
+    assert ", " not in content.split('"description"')[0] and '":' in content

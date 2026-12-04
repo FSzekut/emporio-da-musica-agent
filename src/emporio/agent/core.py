@@ -13,7 +13,7 @@ from typing import Any
 from emporio.agent.prompt import build_system_blocks
 from emporio.config import Settings
 from emporio.data.store import StoreData
-from emporio.tools.registry import TOOL_SCHEMAS, ToolContext, dispatch
+from emporio.tools.registry import TOOL_SCHEMAS, SessionState, ToolContext, dispatch
 
 MAX_TOKENS = 16000  # non-streaming; leaves room for thinking plus the reply
 FALLBACK_BETA = "server-side-fallback-2026-07-01"
@@ -80,6 +80,7 @@ class CustomerAgent:
 
     def reset(self) -> None:
         self.messages = []
+        self.context = ToolContext(self.store, self.settings, SessionState())
 
     def _request(self, allow_tools: bool) -> Any:
         params: dict[str, Any] = {

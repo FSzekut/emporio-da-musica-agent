@@ -9,7 +9,7 @@ from __future__ import annotations
 
 import json
 from collections.abc import Callable
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from typing import Any
 
 from emporio.config import Settings
@@ -24,11 +24,40 @@ from emporio.tools.complaints import register_complaint
 from emporio.tools.orders import get_order_status
 from emporio.tools.policies import calculate_purchase_conditions
 
+MAX_VERIFICATION_FAILURES = 3
+
+
+@dataclass
+class SessionState:
+    """Per-conversation state the tools need. A new conversation starts a new state."""
+
+    failed_verifications: int = 0
+
 
 @dataclass(frozen=True)
 class ToolContext:
     store: StoreData
     settings: Settings
+    session: SessionState = field(default_factory=SessionState)
+
+
+def _verified_order_status(ctx: ToolContext, args: dict[str, Any]) -> dict[str, Any]:
+    """Order lookup with a cap on failed verifications per conversation, against guessing e-mails or phones."""
+    if ctx.session.failed_verifications >= MAX_VERIFICATION_FAILURES:
+        return {
+            "verified": False,
+            "locked": True,
+            "message": (
+                "Too many failed verification attempts in this conversation. Don't try again: tell the customer "
+                "you can't confirm the order here and offer the team's contacts (WhatsApp or e-mail) for help."
+            ),
+        }
+    result = get_order_status(ctx.store, args.get("order_id"), args.get("email_or_phone"), ctx.settings.get_today())
+    attempted = bool(str(args.get("order_id") or "").strip() and str(args.get("email_or_phone") or "").strip())
+    if attempted and result.get("verified") is False:
+        ctx.session.failed_verifications += 1
+        result["attempts_left"] = MAX_VERIFICATION_FAILURES - ctx.session.failed_verifications
+    return result
 
 
 def _object(properties: dict[str, Any], required: list[str] | None = None) -> dict[str, Any]:
@@ -139,9 +168,7 @@ _HANDLERS: dict[str, Callable[[ToolContext, dict[str, Any]], dict[str, Any]]] = 
     "get_product_details": lambda ctx, a: get_product_details(ctx.store, **a),
     "list_categories": lambda ctx, a: list_categories(ctx.store),
     "list_active_promotions": lambda ctx, a: list_active_promotions(ctx.store, **a),
-    "get_order_status": lambda ctx, a: get_order_status(
-        ctx.store, a.get("order_id"), a.get("email_or_phone"), ctx.settings.get_today()
-    ),
+    "get_order_status": _verified_order_status,
     "calculate_purchase_conditions": lambda ctx, a: calculate_purchase_conditions(ctx.store, **a),
     "register_complaint": lambda ctx, a: register_complaint(ctx.settings.outputs_dir, ctx.settings.get_now(), **a),
 }
@@ -156,7 +183,8 @@ class ToolOutcome:
     is_error: bool
 
     def as_content(self) -> str:
-        return json.dumps(self.output, ensure_ascii=False, default=str)
+        # Compact separators: tool results are uncached input on every later round of the conversation.
+        return json.dumps(self.output, ensure_ascii=False, default=str, separators=(",", ":"))
 
 
 def _resolve_name(name: str) -> str | None:
