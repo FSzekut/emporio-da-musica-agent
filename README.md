@@ -8,7 +8,7 @@ Portuguese.
 
 It runs on Claude Sonnet 5.5 with function calling: seven deterministic Python tools over the CSVs, and the full
 policy manual in a cached system prompt. You talk to it in a command-line chat, and a data audit runs without an API
-key. There are 137 offline tests and a 21-case behavioral evaluation against the live model, which passed 21/21 on
+key. There are 141 offline tests and a 21-case behavioral evaluation against the live model, which passed 21/21 on
 the last run. Five example conversations are in [`examples/`](examples/).
 
 The work was specified before it was built: [`specs/001-customer-agent/`](specs/001-customer-agent/) holds the
@@ -49,7 +49,7 @@ Copy `.env.example` to `.env` and set `ANTHROPIC_API_KEY`. The other variables a
 ```bash
 python -m emporio --audit          # validate the data and print the audit (no API key needed)
 python -m emporio                  # chat; /debug shows tools and tokens, /limpar resets, /sair exits
-pytest                             # 137 offline tests, no network (data-based tests skip if data/ is empty)
+pytest                             # 141 offline tests, no network (data-based tests skip if data/ is empty)
 python eval/run_eval.py            # behavioral evaluation against the live model (about US$ 0.19)
 python eval/make_examples.py       # regenerate the example conversations
 ```
@@ -129,7 +129,8 @@ so the controls sit in code, not only in the prompt:
   e-mail or phone on that order. A wrong contact and an unknown order get the same answer, so the agent can't be used
   to find which order numbers exist. The shared e-mail in the data is told apart by the order number.
 - **Guessing is capped.** After 3 failed verifications in a conversation the order tool answers `locked` without
-  checking, even for the right contact, and the agent offers the team's contacts instead. In the evaluation the agent
+  checking, even for the right contact, and the agent offers the team's contacts instead. Only a real check counts:
+  a missing or non-numeric order number is asked again without using an attempt. In the evaluation the agent
   also tends to stop on its own after two wrong e-mails.
 - **Small access surface.** There is no tool that lists customers and no free-form query: the model can only call
   the seven tools, with arguments the dispatcher validates (unknown tools and unexpected arguments are refused).
@@ -230,7 +231,7 @@ tool while the agent had answered correctly from another, and the guessing check
 while the policy allows a right e-mail within 3 attempts. Wording varies from run to run, which is why the text
 checks accept several phrasings.
 
-The offline suite (137 tests, `pytest`) covers the validator, every tool against the real data, the order and
+The offline suite (141 tests, `pytest`) covers the validator, every tool against the real data, the order and
 policy rules at their edges (the 7-day window on day 7 and day 8, installment tiers at R$ 1,199 and R$ 1,200), the
 CLI, and the agent loop with a scripted fake client.
 
@@ -261,8 +262,9 @@ checked by hand against the data:
 - Holidays aren't modeled, and the next-opening time ignores them.
 - Shipping outside Campo Grande isn't priced: it depends on CEP, weight and size, which the data doesn't have.
   The agent explains the options and timeframes from the manual.
-- The evaluation is small and runs one sample per case. Next: several runs per case to measure flakiness, more
-  adversarial cases (indirect prompt injection, long conversations), and an LLM judge for tone.
+- The evaluation is small and runs one sample per case. Next: 3 to 5 runs per case to report pass@k and pass^k
+  (how often a case passes at least once, and every time), a direct comparison of Claude Haiku 5.5 against Sonnet 5.5
+  on cost and pass rate, more adversarial cases (long conversations), and an LLM judge for tone.
 - Cost is estimated from tokens, not tracked per conversation. Next: tracing with Langfuse or OpenTelemetry.
 - If the catalog or the manual grew a lot, search would need a real index (hybrid search) and the manual would
   move to retrieval.

@@ -18,6 +18,8 @@ LEGAL_WARRANTY_DAYS = 90  # manual 8.1, counted from receipt
 
 VERIFICATION_FAILED = {
     "verified": False,
+    # Same reason for a wrong contact and an unknown order, so the answer can't reveal which orders exist.
+    "reason": "not_verified",
     "message": (
         "Could not verify this order. Ask the customer to check the order number and the e-mail or phone "
         "used in the purchase. Don't say whether the order exists."
@@ -112,6 +114,7 @@ def get_order_status(store: StoreData, order_id: Any, email_or_phone: str | None
     if parsed_id is None or not contact:
         return {
             "verified": False,
+            "reason": "missing_or_invalid_input",
             "message": "Ask for both the order number and the e-mail or phone used in the purchase.",
         }
 

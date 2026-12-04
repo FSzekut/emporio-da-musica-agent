@@ -40,6 +40,7 @@ def test_wrong_contact_and_unknown_order_get_the_same_answer(store) -> None:
     unknown_order = get_order_status(store, 999, "lucas.mendes@jmail.com", TODAY)
     assert wrong_contact == unknown_order
     assert wrong_contact["verified"] is False
+    assert wrong_contact["reason"] == "not_verified"
     assert "lucas" not in json.dumps(wrong_contact).lower()
 
 

@@ -16,7 +16,10 @@ import time
 from dataclasses import replace
 from datetime import datetime
 
-from cases import CASES, EvalCase
+try:  # python eval/run_eval.py
+    from cases import CASES, EvalCase
+except ModuleNotFoundError:  # python -m eval.run_eval
+    from eval.cases import CASES, EvalCase
 
 from emporio.agent import CustomerAgent
 from emporio.config import load_settings

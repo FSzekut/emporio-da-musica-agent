@@ -261,6 +261,26 @@ def test_price_cap_too_low_offers_closest_above(store) -> None:
     assert result["alternatives"][0]["price_today_brl"] == cheapest
 
 
+def test_single_digit_narrows_the_search(store) -> None:
+    result = search_products(store, query="violão 7 cordas", only_available=False, limit=20)
+    names = [p["name"] for p in result["results"]]
+    assert names and all("7 Cordas" in name for name in names)
+    assert len(names) == 5  # 109 to 113, the 7-string guitars
+
+
+def test_number_matches_whole_words_only(store) -> None:
+    result = search_products(store, query="baixo 4", only_available=False, limit=20)
+    # "4X" in a bass name is not the number 4; the match comes from the strings spec "4" as a whole word.
+    assert all(p["category"] == "Baixos" for p in result["results"])
+
+
+def test_stopwords_are_ignored(store) -> None:
+    with_words = search_products(store, query="violão de nylon para estudantes", limit=20)
+    without = search_products(store, query="violão nylon estudantes", limit=20)
+    assert [p["product_id"] for p in with_words["results"]] == [p["product_id"] for p in without["results"]]
+    assert with_words["results"]
+
+
 def test_no_alternatives_without_a_category(store) -> None:
     result = search_products(store, query="stradivarius")
     assert result["results"] == []

@@ -39,6 +39,11 @@ TOKEN_SYNONYMS: dict[str, tuple[str, ...]] = {
     "vermelho": ("red",), "vermelha": ("red", "vermelho"), "azul": ("blue",), "verde": ("green",),
     "amarelo": ("yellow",), "amarela": ("yellow", "amarelo"), "aco": ("steel",),
 }
+# Connector words dropped from search queries, so "violão para iniciantes" doesn't require "para" in the product text.
+STOPWORDS = {
+    "de", "da", "do", "das", "dos", "para", "pra", "com", "sem", "em", "no", "na", "nos", "nas", "um", "uma",
+    "uns", "umas", "os", "as", "que", "ou", "por", "tem", "voces", "quero", "algum", "alguma", "modelo", "modelos",
+}
 MAX_LIMIT = 20
 SIMILAR_COUNT = 3
 
@@ -119,6 +124,9 @@ def effective_price(store: StoreData, row: pd.Series) -> float:
 
 
 def _token_matches(token: str, haystack: str) -> bool:
+    if token.isdigit():
+        # Numbers match whole words only: "7" finds "7 Cordas" but not "RV-174".
+        return token in re.findall(r"[a-z0-9]+", haystack)
     return token in haystack or any(alt in haystack for alt in TOKEN_SYNONYMS.get(token, ()))
 
 
@@ -187,6 +195,9 @@ def search_products(
         category_id = alias_ids.pop()
     if category_id is not None:
         query_tokens = [t for t in query_tokens if t not in CATEGORY_ALIASES]
+    meaningful = [t for t in query_tokens if t not in STOPWORDS]
+    if meaningful:
+        query_tokens = meaningful
 
     if category_id is not None:
         result["category"] = _category_name(store, category_id)

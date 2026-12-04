@@ -164,3 +164,17 @@ a clean, testable increment and a meaningful Git commit.
   checked with the diagram skill's geometry and accessibility scripts and reviewed as rendered previews. README gains
   the diagrams, a Security section and a Cost and tokens section with measured numbers.
 - **Final full eval (2026-12-04): 21/21**, about US$ 0.19 for the suite, 92% of input tokens from cache.
+
+## Task 10 — Refinements from the external review (2026-12-04)
+- [x] Search keeps single digits as whole words ("violão 7 cordas" returned 8 guitars, two of them not 7-string,
+  because "7" was dropped; now it returns the five 7-string models) and drops Portuguese connector words from the
+  query when a meaningful word remains.
+- [x] `get_order_status` returns a `reason`: `missing_or_invalid_input` or `not_verified` (the same for a wrong contact
+  and an unknown order). Only `not_verified` counts toward the lock, so a non-numeric order number no longer uses an
+  attempt.
+- [x] `eval/` runs both as `python eval/run_eval.py` and as `python -m eval.run_eval`.
+- [x] Sequence diagram: the `alt` frame's tab sat under the dispatcher's activation bar; the frame moved left and the
+  guards moved right of the bar.
+- Not changed, on purpose: the verb slip in `examples/02-return-request.md` ("se você receber", for an order already
+  delivered). It is a real transcript, and editing it would misrepresent what the model said.
+- README next steps gain pass@k / pass^k and a direct Haiku 5.5 vs Sonnet 5.5 comparison.

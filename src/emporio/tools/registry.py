@@ -53,8 +53,8 @@ def _verified_order_status(ctx: ToolContext, args: dict[str, Any]) -> dict[str, 
             ),
         }
     result = get_order_status(ctx.store, args.get("order_id"), args.get("email_or_phone"), ctx.settings.get_today())
-    attempted = bool(str(args.get("order_id") or "").strip() and str(args.get("email_or_phone") or "").strip())
-    if attempted and result.get("verified") is False:
+    # Only a real check counts: a missing or non-numeric order number isn't an attempt.
+    if result.get("reason") == "not_verified":
         ctx.session.failed_verifications += 1
         result["attempts_left"] = MAX_VERIFICATION_FAILURES - ctx.session.failed_verifications
     return result

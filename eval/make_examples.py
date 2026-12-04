@@ -10,8 +10,12 @@ from __future__ import annotations
 import sys
 from pathlib import Path
 
-from cases import SUNDAY_MORNING, EvalCase
-from run_eval import run_case, transcript_markdown
+try:  # python eval/make_examples.py
+    from cases import SUNDAY_MORNING, EvalCase
+    from run_eval import run_case, transcript_markdown
+except ModuleNotFoundError:  # python -m eval.make_examples
+    from eval.cases import SUNDAY_MORNING, EvalCase
+    from eval.run_eval import run_case, transcript_markdown
 
 from emporio.config import load_settings
 from emporio.data import load_store

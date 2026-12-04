@@ -234,6 +234,14 @@ def test_missing_data_does_not_count_as_a_failed_attempt(store, settings) -> Non
                     ).output["verified"] is True
 
 
+def test_invalid_order_number_is_not_a_failed_attempt(store, settings) -> None:
+    ctx = ToolContext(store, settings)
+    for _ in range(5):
+        outcome = dispatch(ctx, "get_order_status", {"order_id": "abc", "email_or_phone": "x@y.com"})
+        assert outcome.output["reason"] == "missing_or_invalid_input"
+    assert ctx.session.failed_verifications == 0
+
+
 def test_new_conversation_resets_the_lock(store, settings) -> None:
     agent = CustomerAgent(store, settings, client=FakeClient([]))
     agent.context.session.failed_verifications = 3

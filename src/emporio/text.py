@@ -13,5 +13,5 @@ def fold(text: str) -> str:
 
 
 def tokens(text: str) -> list[str]:
-    """Folded alphanumeric tokens of at least two characters."""
-    return [token for token in re.findall(r"[a-z0-9]+", fold(text)) if len(token) >= 2]
+    """Folded alphanumeric tokens: words of two or more characters, and numbers of any length ("7" in "7 cordas")."""
+    return [token for token in re.findall(r"[a-z0-9]+", fold(text)) if len(token) >= 2 or token.isdigit()]
