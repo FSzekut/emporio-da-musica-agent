@@ -132,7 +132,7 @@ a clean, testable increment and a meaningful Git commit.
   basses; it isn't for sale, so the agent never quotes it.
 
 ## Task 8 — Final README and pre-submission check
-- [ ] Write complete English `README.md` covering:
+- [x] Write complete English `README.md` covering:
   - Setup, data placement, environment variables, and run/test/eval commands;
   - Technical decisions and rationale (function calling, prompt caching vs. RAG, Pandas vs. SQL, Claude model choice,
     CLI, session memory);
@@ -143,3 +143,7 @@ a clean, testable increment and a meaningful Git commit.
 - [ ] Verify `git status` / `git log`: clean commit progression, no challenge files in `data/` committed, no `.env` or
   `outputs/` committed.
 - **Done when:** Repository is ready to share before the 2026-12-04 23:59 deadline.
+- **Notes (2026-12-03):** README drafted by Claude Code and passed through the humanizer process (bold lead-ins
+  turned into subheadings, one verbless sentence rewritten, a wrong token count fixed: the manual is about 5,300
+  tokens). Pending Fernando's review: the README's first-person voice and the AI-assistant section, and the final
+  `git log` check before submission.
