@@ -12,6 +12,8 @@ from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 DEFAULT_MODEL = "claude-sonnet-5-5"
 DEFAULT_TIMEZONE = "America/Campo_Grande"
 DEFAULT_MAX_TOOL_ROUNDS = 8
+DEFAULT_EFFORT = "medium"
+EFFORT_LEVELS = ("low", "medium", "high", "xhigh", "max")
 # Campo Grande (MS) is permanently UTC-4 (Brazil ended DST in 2019).
 _FALLBACK_CAMPO_GRANDE_TZ = timezone(timedelta(hours=-4), name=DEFAULT_TIMEZONE)
 
@@ -43,6 +45,8 @@ class Settings:
     store_now: datetime | None = None
     max_tool_rounds: int = DEFAULT_MAX_TOOL_ROUNDS
     timezone_name: str = DEFAULT_TIMEZONE
+    anthropic_effort: str = DEFAULT_EFFORT
+    refusal_fallback: bool = True
 
     def get_timezone(self) -> tzinfo:
         return resolve_store_timezone(self.timezone_name)
@@ -98,6 +102,26 @@ def _parse_positive_int(raw: str | None, var_name: str, default: int) -> int:
     return value
 
 
+def _parse_effort(raw: str | None) -> str:
+    if raw is None or not raw.strip():
+        return DEFAULT_EFFORT
+    value = raw.strip().lower()
+    if value not in EFFORT_LEVELS:
+        raise ValueError(f"ANTHROPIC_EFFORT must be one of {EFFORT_LEVELS}, got: {raw!r}")
+    return value
+
+
+def _parse_bool(raw: str | None, var_name: str, default: bool) -> bool:
+    if raw is None or not raw.strip():
+        return default
+    value = raw.strip().lower()
+    if value in {"1", "true", "yes", "on"}:
+        return True
+    if value in {"0", "false", "no", "off"}:
+        return False
+    raise ValueError(f"{var_name} must be true or false, got: {raw!r}")
+
+
 def _resolve_path(raw: str | None, default: Path, base_dir: Path) -> Path:
     if raw is None or not raw.strip():
         return default
@@ -143,6 +167,9 @@ def load_settings(
         DEFAULT_MAX_TOOL_ROUNDS,
     )
 
+    effort = _parse_effort(source.get("ANTHROPIC_EFFORT"))
+    refusal_fallback = _parse_bool(source.get("REFUSAL_FALLBACK"), "REFUSAL_FALLBACK", True)
+
     return Settings(
         anthropic_api_key=api_key_clean,
         anthropic_model=model,
@@ -151,4 +178,6 @@ def load_settings(
         store_today=store_today,
         store_now=store_now,
         max_tool_rounds=max_tool_rounds,
+        anthropic_effort=effort,
+        refusal_fallback=refusal_fallback,
     )

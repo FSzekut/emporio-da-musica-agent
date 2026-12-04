@@ -61,6 +61,8 @@ def test_store_today_falls_back_to_store_now_date(tmp_path: Path) -> None:
         ("STORE_NOW", "not-a-timestamp"),
         ("MAX_TOOL_ROUNDS", "0"),
         ("MAX_TOOL_ROUNDS", "abc"),
+        ("ANTHROPIC_EFFORT", "turbo"),
+        ("REFUSAL_FALLBACK", "maybe"),
     ],
 )
 def test_load_settings_rejects_invalid_values(
@@ -70,3 +72,16 @@ def test_load_settings_rejects_invalid_values(
 ) -> None:
     with pytest.raises(ValueError, match=var_name):
         load_settings(env={var_name: bad_value}, load_dotenv_file=False, project_root=tmp_path)
+
+
+def test_effort_and_fallback_settings(tmp_path: Path) -> None:
+    defaults = load_settings(env={}, load_dotenv_file=False, project_root=tmp_path)
+    assert defaults.anthropic_effort == "medium"
+    assert defaults.refusal_fallback is True
+    custom = load_settings(
+        env={"ANTHROPIC_EFFORT": "LOW", "REFUSAL_FALLBACK": "false"},
+        load_dotenv_file=False,
+        project_root=tmp_path,
+    )
+    assert custom.anthropic_effort == "low"
+    assert custom.refusal_fallback is False

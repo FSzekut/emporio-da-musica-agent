@@ -85,15 +85,22 @@ a clean, testable increment and a meaningful Git commit.
     the fee. Holidays are not modeled: the data has no calendar, and the hours tool says so.
 
 ## Task 5 — Tool registry, cached system prompt, and Claude agent core
-- [ ] Add `anthropic` and `python-dotenv` to `requirements.txt`.
-- [ ] Implement `src/emporio/tools/registry.py` with typed Anthropic tool schemas and a safe dispatcher.
-- [ ] Implement `src/emporio/agent/prompt.py` with two-block system prompt (static cached block with persona, rules,
+- [x] Add `anthropic` and `python-dotenv` to `requirements.txt`.
+- [x] Implement `src/emporio/tools/registry.py` with typed Anthropic tool schemas and a safe dispatcher.
+- [x] Implement `src/emporio/agent/prompt.py` with two-block system prompt (static cached block with persona, rules,
   contradiction resolutions and full manual + dynamic uncached block with `STORE_TODAY` and Campo Grande hours status).
-- [ ] Implement `src/emporio/agent/core.py` (`CustomerAgent`, `AgentTurn`, `ToolCallTrace`, multi-round tool-use loop,
+- [x] Implement `src/emporio/agent/core.py` (`CustomerAgent`, `AgentTurn`, `ToolCallTrace`, multi-round tool-use loop,
   in-session memory, injectable client).
-- [ ] Add `tests/test_agent_loop.py` with a mocked Anthropic client covering tool execution, follow-up memory, loop cap,
+- [x] Add `tests/test_agent_loop.py` with a mocked Anthropic client covering tool execution, follow-up memory, loop cap,
   and cache-control block layout.
 - **Done when:** `pytest` passes across all offline test suites.
+- **Notes (2026-12-03):** Claude Sonnet 5.5 specifics: adaptive thinking by default (`disabled` is a 400 on this
+  model), effort `medium` by default (`ANTHROPIC_EFFORT`), `tool_choice: auto` (forced tool choice is a 400; when the
+  round cap is hit the last call uses `none` to force an answer), the assistant content goes back unchanged
+  (thinking blocks included), and the server-side refusal fallback (`fallbacks: "default"`, beta
+  `server-side-fallback-2026-07-01`) is on by default (`REFUSAL_FALLBACK=false` to turn off). A manual loop instead
+  of the SDK's beta tool runner, for the per-turn trace, the round cap and an injectable client. Live smoke test:
+  two questions answered with the right tools and prices; on the second, 25,377 input tokens came from the cache.
 
 ## Task 6 — Interactive CLI and data audit command
 - [ ] Implement `src/emporio/cli.py` and `src/emporio/__main__.py`:
